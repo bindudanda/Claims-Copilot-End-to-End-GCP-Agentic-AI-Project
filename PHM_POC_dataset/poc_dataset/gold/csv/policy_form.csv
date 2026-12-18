@@ -1,0 +1,31 @@
+form_id,form_number,form_type,product_code,edition_date,endorsement_code,form_name,use_from,use_to,pdf_file
+F01,PHM-HO3 (01 19),BASE_POLICY_FORM,HO3,2019-01-01,,Homeowners HO-3 Special Form,,2022-12-31,docs/policy_forms/PHM-HO3_01_19.pdf
+F02,PHM-HO3 (01 23),BASE_POLICY_FORM,HO3,2023-01-01,,Homeowners HO-3 Special Form,2023-01-01,,docs/policy_forms/PHM-HO3_01_23.pdf
+F03,PHM-HO6 (01 19),BASE_POLICY_FORM,HO6,2019-01-01,,Condominium Unit-Owners HO-6,,2022-12-31,docs/policy_forms/PHM-HO6_01_19.pdf
+F04,PHM-HO6 (01 23),BASE_POLICY_FORM,HO6,2023-01-01,,Condominium Unit-Owners HO-6,2023-01-01,,docs/policy_forms/PHM-HO6_01_23.pdf
+F05,PHM-PA (01 20),BASE_POLICY_FORM,PAUTO,2020-01-01,,Personal Auto,,2023-12-31,docs/policy_forms/PHM-PA_01_20.pdf
+F06,PHM-PA (01 24),BASE_POLICY_FORM,PAUTO,2024-01-01,,Personal Auto,2024-01-01,,docs/policy_forms/PHM-PA_01_24.pdf
+F07,PHM-CP (01 20),BASE_POLICY_FORM,CPROP,2020-01-01,,Commercial Property,,2022-12-31,docs/policy_forms/PHM-CP_01_20.pdf
+F08,PHM-CP (01 23),BASE_POLICY_FORM,CPROP,2023-01-01,,Commercial Property,2023-01-01,,docs/policy_forms/PHM-CP_01_23.pdf
+F09,PHM-GL (01 19),BASE_POLICY_FORM,GL,2019-01-01,,Commercial General Liability,,,docs/policy_forms/PHM-GL_01_19.pdf
+F10,PHM-WC (01 19),BASE_POLICY_FORM,WC,2019-01-01,,Workers Compensation and Employers Liability,,,docs/policy_forms/PHM-WC_01_19.pdf
+E01,PHM-WBU (01 19),ENDORSEMENT,HO3|HO6,2019-01-01,WBU,Water Back-Up and Sump Discharge or Overflow,,,docs/endorsements/PHM-WBU_01_19.pdf
+E02,PHM-HU5 (01 19),ENDORSEMENT,HO3,2019-01-01,HU5,Hurricane Deductible - 5 Percent Option,,,docs/endorsements/PHM-HU5_01_19.pdf
+E03,PHM-SNK (01 19),ENDORSEMENT,HO3,2019-01-01,SNK,Sinkhole Loss Coverage,,,docs/endorsements/PHM-SNK_01_19.pdf
+E04,PHM-RSP (01 21),ENDORSEMENT,HO3,2021-01-01,RSP,Roof Surfacing Payment Schedule,,,docs/endorsements/PHM-RSP_01_21.pdf
+E05,PHM-OLI (01 19),ENDORSEMENT,HO3|HO6,2019-01-01,OLI,Ordinance or Law - Increased Amount (25 Percent),,,docs/endorsements/PHM-OLI_01_19.pdf
+E06,PHM-SPP (01 19),ENDORSEMENT,HO3|HO6,2019-01-01,SPP,Scheduled Personal Property,,,docs/endorsements/PHM-SPP_01_19.pdf
+E07,PHM-IDF (01 19),ENDORSEMENT,HO3|HO6,2019-01-01,IDF,Identity Fraud Expense,,,docs/endorsements/PHM-IDF_01_19.pdf
+E08,PHM-MLD (01 19),ENDORSEMENT,HO3|HO6,2019-01-01,MLD,"Fungi, Wet or Dry Rot - Increased Limit",,,docs/endorsements/PHM-MLD_01_19.pdf
+E09,PHM-LAS (01 19),ENDORSEMENT,HO6,2019-01-01,LAS,Loss Assessment - Increased Limit,,,docs/endorsements/PHM-LAS_01_19.pdf
+E10,PHM-UOR (01 19),ENDORSEMENT,HO6,2019-01-01,UOR,Unit-Owners Rental to Others,,,docs/endorsements/PHM-UOR_01_19.pdf
+E11,PHM-GCT (01 19),ENDORSEMENT,HO3|HO6,2019-01-01,GCT,Golf Cart Physical Damage and Liability,,,docs/endorsements/PHM-GCT_01_19.pdf
+E12,PHM-RNT (01 20),ENDORSEMENT,PAUTO,2020-01-01,RNT,Transportation Expenses / Rental Reimbursement,,,docs/endorsements/PHM-RNT_01_20.pdf
+E13,PHM-RSA (01 20),ENDORSEMENT,PAUTO,2020-01-01,RSA,Roadside Assistance,,,docs/endorsements/PHM-RSA_01_20.pdf
+E14,PHM-UMS (01 20),ENDORSEMENT,PAUTO,2020-01-01,UMS,Uninsured Motorist - Stacked,,,docs/endorsements/PHM-UMS_01_20.pdf
+E15,PHM-EQB (01 20),ENDORSEMENT,CPROP,2020-01-01,EQB,Equipment Breakdown,,,docs/endorsements/PHM-EQB_01_20.pdf
+E16,PHM-BIX (01 20),ENDORSEMENT,CPROP,2020-01-01,BIX,Business Income - Extended Period of Indemnity,,,docs/endorsements/PHM-BIX_01_20.pdf
+E17,PHM-SPL (01 20),ENDORSEMENT,CPROP,2020-01-01,SPL,Spoilage Coverage,,,docs/endorsements/PHM-SPL_01_20.pdf
+E18,PHM-AIV (01 19),ENDORSEMENT,GL,2019-01-01,AIV,Additional Insured - Vendors,,,docs/endorsements/PHM-AIV_01_19.pdf
+E19,PHM-LIQ (01 19),ENDORSEMENT,GL,2019-01-01,LIQ,Liquor Liability,,,docs/endorsements/PHM-LIQ_01_19.pdf
+E20,PHM-WOS (01 19),ENDORSEMENT,WC,2019-01-01,WOS,Waiver of Our Right to Recover From Others,,,docs/endorsements/PHM-WOS_01_19.pdf

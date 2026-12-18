@@ -1,0 +1,17 @@
+{
+ "product": 6,
+ "coverage_type": 40,
+ "peril": 26,
+ "policy_form": 30,
+ "catastrophe_event": 12,
+ "insured": 330,
+ "adjuster": 250,
+ "policy": 545,
+ "policy_coverage": 3456,
+ "policy_endorsement": 566,
+ "claim": 15000,
+ "claim_coverage": 18152,
+ "claim_reserve": 81682,
+ "claim_payment": 35132,
+ "claim_note": 43539
+}

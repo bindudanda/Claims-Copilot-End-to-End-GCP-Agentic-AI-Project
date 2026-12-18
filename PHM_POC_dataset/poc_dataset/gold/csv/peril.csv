@@ -1,0 +1,27 @@
+peril_code,peril_name,peril_category,is_cat_peril,applicable_products
+WIND_HURRICANE,Hurricane windstorm,WEATHER,Y,HO3|HO6|CPROP|PAUTO
+WIND_OTHER,Windstorm other than hurricane,WEATHER,N,HO3|HO6|CPROP
+HAIL,Hail,WEATHER,Y,HO3|HO6|CPROP|PAUTO
+WATER_SUDDEN,Sudden and accidental discharge of water,WATER,N,HO3|HO6|CPROP
+WATER_GRADUAL,Continuous or repeated seepage or leakage,WATER,N,HO3|HO6|CPROP
+WATER_BACKUP,Water back-up through sewer or drain / sump overflow,WATER,N,HO3|HO6|CPROP
+FLOOD,Flood / surface water / storm surge,WATER,Y,HO3|HO6|CPROP|PAUTO
+FIRE,Fire,FIRE,N,HO3|HO6|CPROP|PAUTO
+LIGHTNING,Lightning,WEATHER,N,HO3|HO6|CPROP
+SMOKE,Smoke,FIRE,N,HO3|HO6|CPROP
+THEFT,Theft,CRIME,N,HO3|HO6|CPROP|PAUTO
+VANDALISM,Vandalism or malicious mischief,CRIME,N,HO3|HO6|CPROP|PAUTO
+MOLD,"Mold, fungi, wet or dry rot",WATER,N,HO3|HO6|CPROP
+SINKHOLE,Sinkhole loss,EARTH,N,HO3
+CGCC,Catastrophic ground cover collapse,EARTH,N,HO3
+TREE_FALL,Falling objects / tree fall,WEATHER,N,HO3|HO6|CPROP
+COLLISION,Collision with vehicle or object,AUTO,N,PAUTO
+GLASS,Windshield / glass breakage,AUTO,N,PAUTO
+ANIMAL,Contact with bird or animal,AUTO,N,PAUTO
+AUTO_BI,Auto accident bodily injury,INJURY,N,PAUTO
+SLIP_FALL,"Slip, trip and fall on premises",INJURY,N,HO3|HO6|GL
+DOG_BITE,Dog bite,INJURY,N,HO3|HO6
+PRODUCT_LIAB,Products / completed operations,LIABILITY,N,GL
+WORKPLACE_INJURY,Workplace accident,INJURY,N,WC
+OCC_DISEASE,Occupational disease,INJURY,N,WC
+EQUIP_BREAKDOWN,Mechanical / electrical equipment breakdown,PROPERTY,N,CPROP

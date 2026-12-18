@@ -1,0 +1,13 @@
+cat_event_id,event_name,event_type,start_date,end_date,affected_counties,pcs_style_code,bulletin_number
+CAT01,Hurricane Aurelia,HURRICANE,2019-09-02,2019-09-06,Palm Beach|Martin|St. Lucie|Brevard|Indian River,PHM-CAT01,
+CAT02,Tropical Storm Bastian,TROPICAL_STORM,2020-06-07,2020-06-09,Escambia|Santa Rosa|Okaloosa,PHM-CAT02,
+CAT03,Hurricane Corinne,HURRICANE,2020-10-09,2020-10-12,Bay|Gulf|Franklin|Walton,PHM-CAT03,
+CAT04,Central Florida Hailstorm,HAIL,2021-03-17,2021-03-18,Orange|Seminole|Osceola|Lake,PHM-CAT04,
+CAT05,Hurricane Delphine,HURRICANE,2022-09-27,2022-10-01,Lee|Charlotte|Collier|Sarasota|DeSoto,PHM-CAT05,CB-2022-03
+CAT06,Hurricane Emeric,HURRICANE,2022-11-09,2022-11-11,Volusia|Flagler|St. Johns|Brevard,PHM-CAT06,
+CAT07,Tropical Storm Galen,TROPICAL_STORM,2023-06-14,2023-06-16,Miami-Dade|Broward|Monroe,PHM-CAT07,
+CAT08,Hurricane Helia,HURRICANE,2023-08-29,2023-08-31,Taylor|Dixie|Levy|Citrus|Hernando|Wakulla,PHM-CAT08,CB-2023-02
+CAT09,Hurricane Ignatius,HURRICANE,2024-09-25,2024-09-28,Pinellas|Hillsborough|Pasco|Manatee,PHM-CAT09,CB-2024-02
+CAT10,Hurricane Keturah,HURRICANE,2024-10-08,2024-10-11,Sarasota|Manatee|Hillsborough|Polk|Osceola|Orange,PHM-CAT10,CB-2024-03
+CAT11,North Florida Tornado Outbreak,SEVERE_STORM,2025-04-12,2025-04-13,Leon|Gadsden|Jackson,PHM-CAT11,
+CAT12,Hurricane Marisol,HURRICANE,2025-09-18,2025-09-21,Monroe|Miami-Dade|Collier,PHM-CAT12,CB-2025-01

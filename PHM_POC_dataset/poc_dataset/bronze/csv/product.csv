@@ -1,0 +1,7 @@
+product_code,product_name,line_of_business,line_type
+HO3,Homeowners HO-3 Special Form,Personal Property,PERSONAL
+HO6,Condominium Unit-Owners HO-6,Personal Property,PERSONAL
+PAUTO,Personal Auto,Personal Auto,PERSONAL
+CPROP,Commercial Property,Commercial Property,COMMERCIAL
+GL,Commercial General Liability,Commercial Liability,COMMERCIAL
+WC,Workers Compensation and Employers Liability,Workers Compensation,COMMERCIAL

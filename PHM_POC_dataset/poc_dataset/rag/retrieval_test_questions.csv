@@ -1,0 +1,153 @@
+question,expected_answer,source_doc_id,source_section
+"Under form PHM-HO3 (01 19), what is the loss assessment additional coverage limit?","$1,000 (Section 3, Additional Coverages (e)).",DOC-FORM-F01,Section 3 (e)
+"Under form PHM-HO3 (01 19), what is the most paid for any one tree, shrub or plant?","$500 per tree, shrub or plant, within 5% of the Coverage A limit (Section 3 (c)).",DOC-FORM-F01,Section 3 (c)
+"Under form PHM-HO3 (01 19), what is the Coverage B Other Structures limit?",10% of the Coverage A limit (Section 3.2).,DOC-FORM-F01,Section 3.2
+Is flood or storm surge damage covered under form PHM-HO3 (01 19)?,"No. Flood, surface water and storm surge are excluded under Section 5.3(a), whether or not driven by wind.",DOC-FORM-F01,Section 5.3(a)
+Is water that backs up through a sewer or drain covered under form PHM-HO3 (01 19)?,Not under the base form: Section 5.3(b) excludes it unless endorsement PHM-WBU is attached.,DOC-FORM-F01,Section 5.3(b)
+How does form PHM-HO3 (01 19) define a leak that is not sudden and accidental?,"A discharge that continues or repeats over a period of weeks, months or years is excluded as continuous or repeated seepage (Sections 2.6 and 5.4).",DOC-FORM-F01,Section 5.4
+Is sinkhole loss covered under form PHM-HO3 (01 19)?,"No, sinkhole is excluded under Earth Movement (Section 5.2) unless endorsement PHM-SNK is attached; catastrophic ground cover collapse remains covered.",DOC-FORM-F01,Section 5.2
+What is the mold (fungi) limit under form PHM-HO3 (01 19)?,"$5,000 per policy period, all coverages combined (Section 6.10); $25,000 with endorsement PHM-MLD.",DOC-FORM-F01,Section 6.10
+What is the special limit for theft of jewelry and watches under form PHM-HO3 (01 19)?,"$1,500 (Section 6.5).",DOC-FORM-F01,Section 6.5
+What is the special limit for money under form PHM-HO3 (01 19)?,$200 (Section 6.1).,DOC-FORM-F01,Section 6.1
+How is the hurricane deductible calculated under form PHM-HO3 (01 19)?,"2% of the Coverage A limit (5% with endorsement PHM-HU5), applied instead of the All Other Perils deductible for hurricane windstorm loss; calendar-year basis (Section 7.2).",DOC-FORM-F01,Section 7.2
+Which deductible applies to wind damage from a tropical storm that is not a hurricane under form PHM-HO3 (01 19)?,The All Other Perils deductible (Section 7.2).,DOC-FORM-F01,Section 7.2
+"Under form PHM-HO3 (01 19), how long does an insured have to report a hurricane or windstorm claim?",Within 3 years after the date of loss; later claims are barred (Section 8.1(b)).,DOC-FORM-F01,Section 8.1(b)
+Within how many hours must a theft be reported to police under form PHM-HO3 (01 19)?,Within 72 hours (Section 8.1(a)).,DOC-FORM-F01,Section 8.1(a)
+How long does the insurer have to pay or deny a claim under form PHM-HO3 (01 19)?,60 days after receiving notice of the claim (Section 8.5).,DOC-FORM-F01,Section 8.5
+What is the time limit to file suit against the company under form PHM-HO3 (01 19)?,5 years after the date of loss (Section 8.4).,DOC-FORM-F01,Section 8.4
+What is the liability limit for injuries caused by a dog with a prior bite history under form PHM-HO3 (01 19)?,"$50,000 per occurrence (Section 9.4).",DOC-FORM-F01,Section 9.4
+How much notice must the company give before nonrenewing a policy written on form PHM-HO3 (01 19)?,At least 120 days before the expiration date (Section 10.3).,DOC-FORM-F01,Section 10.3
+Is a loss that happens after the policy is cancelled covered under form PHM-HO3 (01 19)?,No. Only loss during the policy period is covered (Section 10.1).,DOC-FORM-F01,Section 10.1
+"Under form PHM-HO3 (01 23), what is the loss assessment additional coverage limit?","$1,000 (Section 3, Additional Coverages (e)).",DOC-FORM-F02,Section 3 (e)
+"Under form PHM-HO3 (01 23), what is the most paid for any one tree, shrub or plant?","$500 per tree, shrub or plant, within 5% of the Coverage A limit (Section 3 (c)).",DOC-FORM-F02,Section 3 (c)
+"Under form PHM-HO3 (01 23), what is the Coverage B Other Structures limit?",10% of the Coverage A limit (Section 3.2).,DOC-FORM-F02,Section 3.2
+Is flood or storm surge damage covered under form PHM-HO3 (01 23)?,"No. Flood, surface water and storm surge are excluded under Section 5.3(a), whether or not driven by wind.",DOC-FORM-F02,Section 5.3(a)
+Is water that backs up through a sewer or drain covered under form PHM-HO3 (01 23)?,Not under the base form: Section 5.3(b) excludes it unless endorsement PHM-WBU is attached.,DOC-FORM-F02,Section 5.3(b)
+How does form PHM-HO3 (01 23) define a leak that is not sudden and accidental?,A discharge that continues or repeats over a period of 14 days or more is excluded as continuous or repeated seepage (Sections 2.6 and 5.4).,DOC-FORM-F02,Section 5.4
+Is sinkhole loss covered under form PHM-HO3 (01 23)?,"No, sinkhole is excluded under Earth Movement (Section 5.2) unless endorsement PHM-SNK is attached; catastrophic ground cover collapse remains covered.",DOC-FORM-F02,Section 5.2
+What is the mold (fungi) limit under form PHM-HO3 (01 23)?,"$10,000 per policy period, all coverages combined (Section 6.10); $25,000 with endorsement PHM-MLD.",DOC-FORM-F02,Section 6.10
+What is the special limit for theft of jewelry and watches under form PHM-HO3 (01 23)?,"$1,500 (Section 6.5).",DOC-FORM-F02,Section 6.5
+What is the special limit for money under form PHM-HO3 (01 23)?,$200 (Section 6.1).,DOC-FORM-F02,Section 6.1
+How is the hurricane deductible calculated under form PHM-HO3 (01 23)?,"2% of the Coverage A limit (5% with endorsement PHM-HU5), applied instead of the All Other Perils deductible for hurricane windstorm loss; calendar-year basis (Section 7.2).",DOC-FORM-F02,Section 7.2
+Which deductible applies to wind damage from a tropical storm that is not a hurricane under form PHM-HO3 (01 23)?,The All Other Perils deductible (Section 7.2).,DOC-FORM-F02,Section 7.2
+"Under form PHM-HO3 (01 23), how long does an insured have to report a hurricane or windstorm claim?",Within 1 year after the date of loss; later claims are barred (Section 8.1(b)).,DOC-FORM-F02,Section 8.1(b)
+Within how many hours must a theft be reported to police under form PHM-HO3 (01 23)?,Within 72 hours (Section 8.1(a)).,DOC-FORM-F02,Section 8.1(a)
+How long does the insurer have to pay or deny a claim under form PHM-HO3 (01 23)?,60 days after receiving notice of the claim (Section 8.5).,DOC-FORM-F02,Section 8.5
+What is the time limit to file suit against the company under form PHM-HO3 (01 23)?,2 years after the date of loss (Section 8.4).,DOC-FORM-F02,Section 8.4
+What is the liability limit for injuries caused by a dog with a prior bite history under form PHM-HO3 (01 23)?,"$50,000 per occurrence (Section 9.4).",DOC-FORM-F02,Section 9.4
+How much notice must the company give before nonrenewing a policy written on form PHM-HO3 (01 23)?,At least 120 days before the expiration date (Section 10.3).,DOC-FORM-F02,Section 10.3
+Is a loss that happens after the policy is cancelled covered under form PHM-HO3 (01 23)?,No. Only loss during the policy period is covered (Section 10.1).,DOC-FORM-F02,Section 10.1
+"Under form PHM-HO6 (01 19), what is the loss assessment additional coverage limit?","$1,000 (Section 3, Additional Coverages (e)).",DOC-FORM-F03,Section 3 (e)
+"Under form PHM-HO6 (01 19), what is the most paid for any one tree, shrub or plant?","$500 per tree, shrub or plant, within 5% of the Coverage A limit (Section 3 (c)).",DOC-FORM-F03,Section 3 (c)
+Is flood damage covered under the condo form PHM-HO6 (01 19)?,"No. Flood, surface water and storm surge are excluded under Section 5.3(a).",DOC-FORM-F03,Section 5.3(a)
+What is the mold (fungi) limit under form PHM-HO6 (01 19)?,"$5,000 per policy period, all coverages combined (Section 6.10); $25,000 with endorsement PHM-MLD.",DOC-FORM-F03,Section 6.10
+What is the special limit for theft of jewelry and watches under form PHM-HO6 (01 19)?,"$1,500 (Section 6.5).",DOC-FORM-F03,Section 6.5
+What is the special limit for money under form PHM-HO6 (01 19)?,$200 (Section 6.1).,DOC-FORM-F03,Section 6.1
+How is the hurricane deductible calculated under form PHM-HO6 (01 19)?,"2% of the Coverage A limit (5% with endorsement PHM-HU5), applied instead of the All Other Perils deductible for hurricane windstorm loss; calendar-year basis (Section 7.2).",DOC-FORM-F03,Section 7.2
+Which deductible applies to wind damage from a tropical storm that is not a hurricane under form PHM-HO6 (01 19)?,The All Other Perils deductible (Section 7.2).,DOC-FORM-F03,Section 7.2
+"Under form PHM-HO6 (01 19), how long does an insured have to report a hurricane or windstorm claim?",Within 3 years after the date of loss; later claims are barred (Section 8.1(b)).,DOC-FORM-F03,Section 8.1(b)
+Within how many hours must a theft be reported to police under form PHM-HO6 (01 19)?,Within 72 hours (Section 8.1(a)).,DOC-FORM-F03,Section 8.1(a)
+How long does the insurer have to pay or deny a claim under form PHM-HO6 (01 19)?,60 days after receiving notice of the claim (Section 8.5).,DOC-FORM-F03,Section 8.5
+What is the time limit to file suit against the company under form PHM-HO6 (01 19)?,5 years after the date of loss (Section 8.4).,DOC-FORM-F03,Section 8.4
+What is the liability limit for injuries caused by a dog with a prior bite history under form PHM-HO6 (01 19)?,"$50,000 per occurrence (Section 9.4).",DOC-FORM-F03,Section 9.4
+How much notice must the company give before nonrenewing a policy written on form PHM-HO6 (01 19)?,At least 120 days before the expiration date (Section 10.3).,DOC-FORM-F03,Section 10.3
+Is a loss that happens after the policy is cancelled covered under form PHM-HO6 (01 19)?,No. Only loss during the policy period is covered (Section 10.1).,DOC-FORM-F03,Section 10.1
+"Under form PHM-HO6 (01 23), what is the loss assessment additional coverage limit?","$2,000 (Section 3, Additional Coverages (e)).",DOC-FORM-F04,Section 3 (e)
+"Under form PHM-HO6 (01 23), what is the most paid for any one tree, shrub or plant?","$500 per tree, shrub or plant, within 5% of the Coverage A limit (Section 3 (c)).",DOC-FORM-F04,Section 3 (c)
+Is flood damage covered under the condo form PHM-HO6 (01 23)?,"No. Flood, surface water and storm surge are excluded under Section 5.3(a).",DOC-FORM-F04,Section 5.3(a)
+What is the mold (fungi) limit under form PHM-HO6 (01 23)?,"$10,000 per policy period, all coverages combined (Section 6.10); $25,000 with endorsement PHM-MLD.",DOC-FORM-F04,Section 6.10
+What is the special limit for theft of jewelry and watches under form PHM-HO6 (01 23)?,"$1,500 (Section 6.5).",DOC-FORM-F04,Section 6.5
+What is the special limit for money under form PHM-HO6 (01 23)?,$200 (Section 6.1).,DOC-FORM-F04,Section 6.1
+How is the hurricane deductible calculated under form PHM-HO6 (01 23)?,"2% of the Coverage A limit (5% with endorsement PHM-HU5), applied instead of the All Other Perils deductible for hurricane windstorm loss; calendar-year basis (Section 7.2).",DOC-FORM-F04,Section 7.2
+Which deductible applies to wind damage from a tropical storm that is not a hurricane under form PHM-HO6 (01 23)?,The All Other Perils deductible (Section 7.2).,DOC-FORM-F04,Section 7.2
+"Under form PHM-HO6 (01 23), how long does an insured have to report a hurricane or windstorm claim?",Within 1 year after the date of loss; later claims are barred (Section 8.1(b)).,DOC-FORM-F04,Section 8.1(b)
+Within how many hours must a theft be reported to police under form PHM-HO6 (01 23)?,Within 72 hours (Section 8.1(a)).,DOC-FORM-F04,Section 8.1(a)
+How long does the insurer have to pay or deny a claim under form PHM-HO6 (01 23)?,60 days after receiving notice of the claim (Section 8.5).,DOC-FORM-F04,Section 8.5
+What is the time limit to file suit against the company under form PHM-HO6 (01 23)?,2 years after the date of loss (Section 8.4).,DOC-FORM-F04,Section 8.4
+What is the liability limit for injuries caused by a dog with a prior bite history under form PHM-HO6 (01 23)?,"$50,000 per occurrence (Section 9.4).",DOC-FORM-F04,Section 9.4
+How much notice must the company give before nonrenewing a policy written on form PHM-HO6 (01 23)?,At least 120 days before the expiration date (Section 10.3).,DOC-FORM-F04,Section 10.3
+Is a loss that happens after the policy is cancelled covered under form PHM-HO6 (01 23)?,No. Only loss during the policy period is covered (Section 10.1).,DOC-FORM-F04,Section 10.1
+Within how many days must an injured person get initial treatment to receive PIP medical benefits (form PHM-PA (01 20))?,Within 14 days after the accident (Part B.2).,DOC-FORM-F05,Part B.2
+What does PIP pay under form PHM-PA (01 20)?,"80% of reasonable medical expenses and 60% of lost income, up to $10,000 per person, regardless of fault (Part B.1).",DOC-FORM-F05,Part B.1
+Are PIP medical benefits limited without an emergency medical condition finding (form PHM-PA (01 20))?,"Yes, to $2,500 unless a physician determines an emergency medical condition (Part B.2).",DOC-FORM-F05,Part B.2
+How quickly must a hit-and-run be reported to police for Uninsured Motorist coverage (form PHM-PA (01 20))?,Within 24 hours (Part C.1).,DOC-FORM-F05,Part C.1
+Is a windshield replacement subject to a deductible under auto form PHM-PA (01 20)?,No. No deductible applies to windshield repair or replacement (Part D.3(c)).,DOC-FORM-F05,Part D.3(c)
+Is flood damage to a car covered under auto form PHM-PA (01 20)?,"Yes, under Comprehensive (other than collision) if Comprehensive is shown in the Declarations (Part D.2).",DOC-FORM-F05,Part D.2
+How much towing does auto form PHM-PA (01 20) pay per disablement?,"Up to $75 each time, when Comprehensive is shown (Part D.4).",DOC-FORM-F05,Part D.4
+Within how many days must an injured person get initial treatment to receive PIP medical benefits (form PHM-PA (01 24))?,Within 14 days after the accident (Part B.2).,DOC-FORM-F06,Part B.2
+What does PIP pay under form PHM-PA (01 24)?,"80% of reasonable medical expenses and 60% of lost income, up to $10,000 per person, regardless of fault (Part B.1).",DOC-FORM-F06,Part B.1
+Are PIP medical benefits limited without an emergency medical condition finding (form PHM-PA (01 24))?,"Yes, to $2,500 unless a physician determines an emergency medical condition (Part B.2).",DOC-FORM-F06,Part B.2
+How quickly must a hit-and-run be reported to police for Uninsured Motorist coverage (form PHM-PA (01 24))?,Within 24 hours (Part C.1).,DOC-FORM-F06,Part C.1
+Is a windshield replacement subject to a deductible under auto form PHM-PA (01 24)?,No. No deductible applies to windshield repair or replacement (Part D.3(c)).,DOC-FORM-F06,Part D.3(c)
+Is flood damage to a car covered under auto form PHM-PA (01 24)?,"Yes, under Comprehensive (other than collision) if Comprehensive is shown in the Declarations (Part D.2).",DOC-FORM-F06,Part D.2
+How much towing does auto form PHM-PA (01 24) pay per disablement?,"Up to $100 each time, when Comprehensive is shown (Part D.4).",DOC-FORM-F06,Part D.4
+What is the business income waiting period under commercial property form PHM-CP (01 20)?,72 hours after the direct physical loss (Section 1.3).,DOC-FORM-F07,Section 1.3
+Is mechanical breakdown of a walk-in cooler covered under commercial property form PHM-CP (01 20)?,Not under the base form: Section 4.3 excludes equipment breakdown unless endorsement PHM-EQB is attached.,DOC-FORM-F07,Section 4.3
+What happens to a commercial property claim if the building was vacant over 60 days (form PHM-CP (01 20))?,"No payment for vandalism, sprinkler leakage, glass breakage, water damage or theft, and other payments are reduced by 15% (Section 4.7).",DOC-FORM-F07,Section 4.7
+What is the mold limit on commercial property form PHM-CP (01 20)?,"$15,000 per 12-month policy period (Section 5.4).",DOC-FORM-F07,Section 5.4
+What is the named storm deductible under commercial property form PHM-CP (01 20)?,"5% of the Building limit, for windstorm during any storm named by the National Hurricane Center, including tropical storms (Section 6.2).",DOC-FORM-F07,Section 6.2
+How is the coinsurance penalty calculated under commercial property form PHM-CP (01 20)?,"Payment = (limit of insurance / (80% x replacement value)) x loss, minus the deductible, when the limit is less than 80% of value (Section 7.3).",DOC-FORM-F07,Section 7.3
+What is the business income waiting period under commercial property form PHM-CP (01 23)?,48 hours after the direct physical loss (Section 1.3).,DOC-FORM-F08,Section 1.3
+Is mechanical breakdown of a walk-in cooler covered under commercial property form PHM-CP (01 23)?,Not under the base form: Section 4.3 excludes equipment breakdown unless endorsement PHM-EQB is attached.,DOC-FORM-F08,Section 4.3
+What happens to a commercial property claim if the building was vacant over 60 days (form PHM-CP (01 23))?,"No payment for vandalism, sprinkler leakage, glass breakage, water damage or theft, and other payments are reduced by 15% (Section 4.7).",DOC-FORM-F08,Section 4.7
+What is the mold limit on commercial property form PHM-CP (01 23)?,"$15,000 per 12-month policy period (Section 5.4).",DOC-FORM-F08,Section 5.4
+What is the named storm deductible under commercial property form PHM-CP (01 23)?,"3% of the Building limit, for windstorm during any storm named by the National Hurricane Center, including tropical storms (Section 6.2).",DOC-FORM-F08,Section 6.2
+How is the coinsurance penalty calculated under commercial property form PHM-CP (01 23)?,"Payment = (limit of insurance / (80% x replacement value)) x loss, minus the deductible, when the limit is less than 80% of value (Section 7.3).",DOC-FORM-F08,Section 7.3
+Does the general liability form cover injury the insured expected or intended?,"No. Exclusion 2.a, Expected or Intended Injury (Section I, Coverage A).",DOC-FORM-F09,"Section I, Coverage A, Exclusion 2.a"
+What is the GL Coverage C medical payments limit and reporting window?,"$5,000 per person, regardless of fault, if incurred and reported within one year of the accident (Coverage C).",DOC-FORM-F09,"Section I, Coverage C"
+Is liquor liability covered under the GL form for a restaurant that serves alcohol?,Not unless endorsement PHM-LIQ is attached (Exclusion 2.c).,DOC-FORM-F09,Exclusion 2.c
+How soon must suit papers be sent to the company under the GL form?,"Immediately, and no later than 10 days after receipt (Section IV, Condition 2).",DOC-FORM-F09,Section IV.2
+What percentage of average weekly wage is paid for temporary total disability under the WC form?,"66 2/3% of the average weekly wage, subject to the state maximum (Part One, C).",DOC-FORM-F10,"Part One, C"
+"Under the WC form, is the first week of disability paid?","Not for the first 7 days, unless disability lasts more than 21 days (Part One, C).",DOC-FORM-F10,"Part One, C"
+How quickly must an employer report a workplace injury to the insurer under the WC form?,"Within 7 days after learning of it; the employee must report to the employer within 30 days (Part One, D).",DOC-FORM-F10,"Part One, D"
+What are the Employers Liability limits on the WC form?,"$100,000 each accident, $500,000 disease policy limit, $100,000 disease each employee (Part Two).",DOC-FORM-F10,Part Two
+"What limits are available on the water back-up endorsement PHM-WBU, and does it cover flood?","Limits of $5,000, $10,000 or $25,000 per occurrence with a $1,000 deductible (or AOP if greater); it does not cover flood or storm surge.",DOC-END-WBU,PHM-WBU (01 19)
+What does endorsement PHM-HU5 change?,"It replaces the hurricane deductible with 5% of the Coverage A limit, for a premium reduction.",DOC-END-HU5,PHM-HU5 (01 19)
+What deductible applies to sinkhole loss under PHM-SNK?,10% of the Coverage A limit.,DOC-END-SNK,PHM-SNK (01 19)
+How is a 22-year-old roof paid for wind damage under PHM-RSP?,At 55% of replacement cost (roof surfaces 21 to 25 years old).,DOC-END-RSP,PHM-RSP (01 21)
+What does PHM-OLI change?,It raises Ordinance or Law coverage from 10% to 25% of the Coverage A limit.,DOC-END-OLI,PHM-OLI (01 19)
+What does the identity fraud endorsement PHM-IDF pay?,"Up to $25,000 of expenses, including lost wages up to $250 per day for 5 weeks, with a $250 deductible.",DOC-END-IDF,PHM-IDF (01 19)
+How much mold coverage does PHM-MLD provide?,"$25,000 per policy period, all coverages combined.",DOC-END-MLD,PHM-MLD (01 19)
+What loss assessment limits does PHM-LAS offer?,"$10,000, $25,000 or $50,000, with a $250 deductible per unit per assessment.",DOC-END-LAS,PHM-LAS (01 19)
+What is the golf cart physical damage limit under PHM-GCT?,"Up to $5,000 with a $250 deductible.",DOC-END-GCT,PHM-GCT (01 19)
+How much does rental reimbursement PHM-RNT pay?,"Up to $40 per day for a maximum of 30 days, starting 24 hours after the loss.",DOC-END-RNT,PHM-RNT (01 20)
+How many roadside assistance calls are covered under PHM-RSA?,"4 service calls per policy term, up to $150 each.",DOC-END-RSA,PHM-RSA (01 20)
+What deductible applies under equipment breakdown endorsement PHM-EQB?,"$2,500 per accident.",DOC-END-EQB,PHM-EQB (01 20)
+How long does PHM-BIX extend business income?,Up to 90 additional days after operations resume.,DOC-END-BIX,PHM-BIX (01 20)
+What are the spoilage endorsement limit and deductible?,"$25,000 per occurrence, $500 deductible.",DOC-END-SPL,PHM-SPL (01 20)
+What is the liquor liability aggregate limit under PHM-LIQ?,"$1,000,000.",DOC-END-LIQ,PHM-LIQ (01 19)
+Up to what amount can water mitigation be approved without inspection?,"$5,000 (SOP-01, 1.2).",DOC-SOP-01,SOP-01 1.2
+What should an adjuster do when rot or staining suggests a long-term leak?,"Get a plumber or engineer opinion on the leak duration before deciding coverage (SOP-01, 2.2).",DOC-SOP-01,SOP-01 2.2
+Does the HO hurricane deductible apply to wind damage from a tropical storm?,"No. Tropical storm wind uses the AOP deductible on HO-3/HO-6 (SOP-02, 2.1).",DOC-SOP-02,SOP-02 2.1
+What must an adjuster verify before denying a windstorm claim for late notice?,"The policy form edition on the Declarations: 3 years on 2019 editions, 1 year on 2023 editions (SOP-02, 3.1).",DOC-SOP-02,SOP-02 3.1
+When is a vehicle declared a total loss?,"When repair cost plus salvage exceeds 80% of actual cash value (SOP-03, 2.1).",DOC-SOP-03,SOP-03 2.1
+"In auto subrogation, whose money is recovered first?","The insured's deductible (SOP-03, 2.3).",DOC-SOP-03,SOP-03 2.3
+Which bodily injury claims require senior adjuster review?,"Those with hospital admission, surgery or a minor claimant (SOP-04, 2.2).",DOC-SOP-04,SOP-04 2.2
+Within how many business days should recorded statements be taken on a BI claim?,"5 business days (SOP-04, 1.1).",DOC-SOP-04,SOP-04 1.1
+What is the three-point contact rule for WC claims?,"Contact employer, employee and medical provider within 24 hours of assignment (SOP-05, 1.2).",DOC-SOP-05,SOP-05 1.2
+Within how many days must a WC claim be denied before compensability is waived?,"120 days (SOP-05, 2.3).",DOC-SOP-05,SOP-05 2.3
+What is a desk adjuster's authority limit?,"$25,000 total incurred (SOP-06, 1.1).",DOC-SOP-06,SOP-06 1.1
+What is a senior adjuster's authority limit?,"$250,000 (SOP-06, 1.3).",DOC-SOP-06,SOP-06 1.3
+At what fraud score must a claim be referred to SIU?,"0.80 or higher, within 2 business days (SOP-06, 2.3).",DOC-SOP-06,SOP-06 2.3
+Which coverage denials need supervisor review before the letter goes out?,"Denials on claims with an estimated loss above $50,000 (SOP-06, 2.5).",DOC-SOP-06,SOP-06 2.5
+Can the claims AI assistant approve a payment?,"No. It may answer and draft, but must create a review task for a human; it cannot approve payments or deny coverage (SOP-06, 3.1-3.2).",DOC-SOP-06,SOP-06 3.1
+Name two fraud red flags listed in SOP-07.,"Any two of: loss within 30 days of inception; reporting more than 120 days late; photo metadata predating the loss; estimate over 40% above pricing database; inconsistent statements; multiple prior similar losses (SOP-07, 1).",DOC-SOP-07,SOP-07 1
+What letter is sent while SIU investigates?,"A reservation of rights letter (SOP-07, 2.2).",DOC-SOP-07,SOP-07 2.2
+How often should case reserves be reviewed?,"Every 30 days and at every significant development (SOP-08, 2.1).",DOC-SOP-08,SOP-08 2.1
+When does a reserve change need a documented note?,"When the change is greater than $25,000 (SOP-08, 2.2).",DOC-SOP-08,SOP-08 2.2
+Within how many days after payment should a subrogation notice be sent?,"30 days (SOP-09, 1.2).",DOC-SOP-09,SOP-09 1.2
+How soon must a new claim be acknowledged in writing?,"Within 7 days of notice (SOP-10, 1.1).",DOC-SOP-10,SOP-10 1.1
+How often must open-claim status updates be sent?,"Every 30 days (SOP-10, 1.6).",DOC-SOP-10,SOP-10 1.6
+What must every denial letter include?,"The exact policy language and section relied on (SOP-10, 2.1), plus the right to mediation for residential property.",DOC-SOP-10,SOP-10 2.1
+What waiting periods apply to business income on the two commercial property editions?,"72 hours on the 2020 edition and 48 hours on the 2023 edition (SOP-11, 2.2).",DOC-SOP-11,SOP-11 2.2
+What minimum expense reserve is set on litigated property claims?,"At least $15,000 (SOP-12, 1.3).",DOC-SOP-12,SOP-12 1.3
+What is a field adjuster's temporary authority for Hurricane Delphine (CAT05) claims?,"$75,000 under CAT bulletin CB-2022-03.",DOC-CB-2022-03,CB-2022-03
+How large an ALE advance can be issued for Hurricane Delphine claims?,"Up to $2,500 at first contact if the home is uninhabitable (bulletin CB-2022-03).",DOC-CB-2022-03,CB-2022-03
+What is a field adjuster's temporary authority for Hurricane Ignatius (CAT09) claims?,"$75,000 under CAT bulletin CB-2024-02.",DOC-CB-2024-02,CB-2024-02
+How large an ALE advance can be issued for Hurricane Ignatius claims?,"Up to $3,000 at first contact if the home is uninhabitable (bulletin CB-2024-02).",DOC-CB-2024-02,CB-2024-02
+What is a field adjuster's temporary authority for Hurricane Keturah (CAT10) claims?,"$100,000 under CAT bulletin CB-2024-03.",DOC-CB-2024-03,CB-2024-03
+How large an ALE advance can be issued for Hurricane Keturah claims?,"Up to $3,000 at first contact if the home is uninhabitable (bulletin CB-2024-03).",DOC-CB-2024-03,CB-2024-03
+What is a field adjuster's temporary authority for Hurricane Marisol (CAT12) claims?,"$75,000 under CAT bulletin CB-2025-01.",DOC-CB-2025-01,CB-2025-01
+How large an ALE advance can be issued for Hurricane Marisol claims?,"Up to $2,500 at first contact if the home is uninhabitable (bulletin CB-2025-01).",DOC-CB-2025-01,CB-2025-01
+What is a field adjuster's temporary authority for Hurricane Helia (CAT08) claims?,"$60,000 under CAT bulletin CB-2023-02.",DOC-CB-2023-02,CB-2023-02
+How large an ALE advance can be issued for Hurricane Helia claims?,"Up to $2,000 at first contact if the home is uninhabitable (bulletin CB-2023-02).",DOC-CB-2023-02,CB-2023-02

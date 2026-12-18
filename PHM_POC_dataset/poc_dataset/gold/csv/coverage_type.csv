@@ -1,0 +1,41 @@
+coverage_code,product_codes,coverage_name,coverage_group
+HO3_A,HO3,Coverage A - Dwelling,PROPERTY
+HO3_B,HO3,Coverage B - Other Structures,PROPERTY
+HO3_C,HO3,Coverage C - Personal Property,PROPERTY
+HO3_D,HO3,Coverage D - Loss of Use,PROPERTY
+HO3_E,HO3,Coverage E - Personal Liability,LIABILITY
+HO3_F,HO3,Coverage F - Medical Payments to Others,MEDICAL
+HO6_A,HO6,Coverage A - Dwelling (Unit Improvements),PROPERTY
+HO6_C,HO6,Coverage C - Personal Property,PROPERTY
+HO6_D,HO6,Coverage D - Loss of Use,PROPERTY
+HO6_E,HO6,Coverage E - Personal Liability,LIABILITY
+HO6_F,HO6,Coverage F - Medical Payments to Others,MEDICAL
+HO6_LA,HO6,Loss Assessment,PROPERTY
+PA_BI,PAUTO,Bodily Injury Liability,LIABILITY
+PA_PD,PAUTO,Property Damage Liability,LIABILITY
+PA_PIP,PAUTO,Personal Injury Protection,MEDICAL
+PA_UM,PAUTO,Uninsured Motorist,LIABILITY
+PA_COLL,PAUTO,Collision,PHYSICAL_DAMAGE
+PA_COMP,PAUTO,Comprehensive (Other Than Collision),PHYSICAL_DAMAGE
+PA_MED,PAUTO,Medical Payments,MEDICAL
+CP_BLDG,CPROP,Building,PROPERTY
+CP_BPP,CPROP,Business Personal Property,PROPERTY
+CP_BI,CPROP,Business Income and Extra Expense,TIME_ELEMENT
+GL_OCC,GL,Coverage A - Bodily Injury and Property Damage (Each Occurrence),LIABILITY
+GL_AGG,GL,General Aggregate,LIABILITY
+GL_PCO,GL,Products-Completed Operations Aggregate,LIABILITY
+GL_PAI,GL,Coverage B - Personal and Advertising Injury,LIABILITY
+GL_MED,GL,Coverage C - Medical Expense,MEDICAL
+GL_DRP,GL,Damage to Premises Rented to You,LIABILITY
+WC_P1,WC,Part One - Workers Compensation (Statutory),WORKERS_COMP
+WC_EL,WC,Part Two - Employers Liability,LIABILITY
+WATER_BACKUP,HO3|HO6,Water Back-Up and Sump Overflow (PHM-WBU),PROPERTY
+SCHED_PP,HO3|HO6,Scheduled Personal Property (PHM-SPP),PROPERTY
+ID_FRAUD,HO3|HO6,Identity Fraud Expense (PHM-IDF),PROPERTY
+MOLD_INC,HO3|HO6,"Fungi, Wet or Dry Rot - Increased Limit (PHM-MLD)",PROPERTY
+LOSS_ASSESS_INC,HO6,Loss Assessment - Increased Limit (PHM-LAS),PROPERTY
+RENTAL,PAUTO,Rental Reimbursement (PHM-RNT),PHYSICAL_DAMAGE
+ROADSIDE,PAUTO,Roadside Assistance (PHM-RSA),PHYSICAL_DAMAGE
+EQUIP_BRK,CPROP,Equipment Breakdown (PHM-EQB),PROPERTY
+SPOILAGE,CPROP,Spoilage (PHM-SPL),PROPERTY
+CP_NAMED_STORM,CPROP,Named Storm (subject to named storm deductible),PROPERTY
