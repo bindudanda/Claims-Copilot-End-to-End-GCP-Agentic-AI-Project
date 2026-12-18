@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCP Build Bible</title>
+<meta name="claude:search" content="A 55-step animated build guide for implementing an insurance claims AI assistant on Google Cloud using Python and simple services: Cloud Storage, Cloud SQL for PostgreSQL with pgvector, Document AI Layout Parser, Vertex AI Gemini and embeddings, Cloud Run, Secret Manager, MCP servers, LangGraph, LangSmith and GitHub Actions. Each step lights up the architecture diagram and shows why, portal or CLI steps, copyable code, expected output, a done check, common errors, the owning team and speaker notes. Works like an interactive runbook or project playbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient senior engineer's runbook: plain words, exact commands
+   IDEA: an architect's blueprint sheet that lights up the part being built at each step
+   PICTURE: one large Azure architecture drawing; the step's services glow and data flows along the wires
+   COLOUR and TYPE: deep sea ground, sky data, teal storage, pink AI, lilac knowledge; Hanken Grotesk + JetBrains Mono for code
+   LAYOUT: controls and phase tabs on top, the drawing full width, the step card under it, speaker notes last */
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2f52;--bg3:#082036;--ink:#f4f8fc;--mute:#a9bed3;--line:rgba(255,255,255,.16);--sky:#8fd3ff;--teal:#5eead4;--pink:#ff5c8a;--lil:#b9a6ff;--slate:#9fb3c8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:18px max(3vw,16px) 8px}
+.top h1{margin:0;font-weight:300;font-size:clamp(24px,3.2vw,40px);line-height:1.05;text-wrap:balance}
+.top h1 b{font-weight:700}
+.top p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button,.ctl select{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2)}
+.ctl select{max-width:min(420px,80vw)}
+.ctl .pri{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+.phases{display:flex;gap:6px;overflow-x:auto;padding:4px max(3vw,16px) 10px;scrollbar-width:thin}
+.phases button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:14px}
+.phases button.on{background:var(--sky);border-color:var(--sky);color:#0a2540;font-weight:700}
+.bar{height:4px;background:rgba(255,255,255,.08);margin:0 max(3vw,16px)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--pink));width:0;transition:width .4s}
+</style>
+<header class="top">
+  <div>
+    <h1><b>GCP Build Bible</b> · Claims Copilot on Google Cloud, step by step</h1>
+    <p>55 steps from an empty Google Cloud project to a deployed, measured claims assistant. Python + simple GCP services: no Dataproc, Dataflow or BigQuery skills needed.</p>
+  </div>
+  <div class="ctl">
+    <button id="prev" aria-label="Previous step">◀</button>
+    <select id="pick" aria-label="Jump to step"></select>
+    <button id="next" class="pri" aria-label="Next step">Next ▶</button>
+  </div>
+</header>
+<nav class="phases" id="phases" aria-label="Phases"></nav>
+<div class="bar"><i id="prog"></i></div>
+
+<style>
+.stage{padding:12px max(2vw,10px) 0}
+.stage svg{display:block;width:100%;height:auto;background:radial-gradient(ellipse at 50% 30%,#123a63 0%,#0a2540 70%);border:1px solid var(--line);border-radius:16px}
+.nd{transition:opacity .45s}
+.nd.dim{opacity:.22}
+.nd.on rect.bx{stroke-width:3.5;filter:url(#glow)}
+.ed{fill:none;stroke:rgba(255,255,255,.18);stroke-width:2;transition:opacity .4s}
+.ed.on{stroke:#fff;stroke-width:3;stroke-dasharray:10 8;animation:flow .9s linear infinite}
+.ed.dim{opacity:.35}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.frame{fill:none;stroke-dasharray:7 7}
+</style>
+<section class="stage">
+<svg id="svg" viewBox="0 0 1600 760" role="img" aria-label="Google Cloud architecture; the services used in the current step are highlighted">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="rgba(255,255,255,.65)"/></marker>
+  </defs>
+  <g id="frames"></g><g id="edges"></g><g id="nodes"></g><g id="dots"></g>
+</svg>
+</section>
+
+<style>
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 40px;padding:22px max(3vw,16px) 10px}
+@media(max-width:900px){.card{grid-template-columns:minmax(0,1fr)}}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--bg2)}
+.pill.own{border-color:var(--pink);color:#fff}
+.card h2{margin:8px 0 12px;font-size:clamp(26px,2.8vw,36px);line-height:1.1;text-wrap:balance}
+.why{border-left:4px solid var(--pink);background:rgba(255,92,138,.09);padding:12px 16px;border-radius:0 12px 12px 0;font-size:17px;margin-bottom:16px}
+.card h3{margin:18px 0 6px;font-size:14px;letter-spacing:.02em;color:var(--sky);font-weight:700}
+.card ol,.card ul{margin:0;padding-left:22px}
+.card li{margin:0 0 6px}
+.ok{background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.35);border-radius:12px;padding:10px 14px}
+.code{position:relative;background:var(--bg3);border:1px solid var(--line);border-radius:12px}
+.code pre{margin:0;padding:16px;overflow-x:auto;font:13.5px/1.55 "JetBrains Mono",ui-monospace,monospace;color:#dbe7f3;white-space:pre}
+.code button{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);font-size:13px}
+.err li{color:#ffd0dc}
+.fade{animation:fin .45s ease}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.notes{margin:10px max(3vw,16px) 48px;padding:20px clamp(16px,3vw,32px);border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04)}
+.notes h3{margin:0 0 4px;font-size:18px;color:var(--sky)}
+.notes .hint{margin:0 0 10px;color:var(--mute);font-size:14px}
+.notes p{margin:0;font-size:17px;line-height:1.7;max-width:80ch}
+.sample{color:var(--mute);font-size:13px;padding:0 max(3vw,16px) 6px}
+</style>
+<section class="card" id="card" aria-live="polite"></section>
+<section class="notes"><h3>Speaker notes</h3><p class="hint">What to say on this step.</p><p id="notes"></p></section>
+<p class="sample">Names like phm-g1, gs://phm-g1-bronze and sa-app are examples; use your group and a unique suffix. Gemini model versions retire and console product names change: if a name differs, pick the current stable option in the Google Cloud console or the Vertex AI model versions page.</p>
+
+<script>
+const PH=["0 · Orientation","1 · GCP setup","2 · Dev environment","3 · Structured data","4 · Knowledge layer","5 · Agent + MCP","6 · Evals + UI","7 · Deploy + operate"];
+const S=[
+// ---------------- PHASE 0
+{p:0,t:"What we are building",o:"All",f:["user","ui","agent","mcp","sql","srch"],e:["user_ui","agent_ui","mcp_agent","sql_mcp","srch_mcp"],
+why:"A claims assistant for adjusters. It answers questions like \"Is the flood loss on CLM-0006369 covered?\" using exact facts from a database and exact clauses from policy PDFs, with citations, and hands risky cases to a human.",
+do:["Read README.md in the POC zip","Open the walkthroughs (Claims Copilot Blueprint, POC Dataset Walkthrough, Data and Knowledge Layer)","Write the one-line goal on your group page: \"Answer claim + policy questions with citations; escalate when rules say so\""],
+out:"Every student can explain the goal in one sentence.",chk:"Ask 3 random students to explain the goal. All three mention facts + clauses + citations + escalation.",
+err:["Starting with the agent before the data: the agent will hallucinate. Build bottom-up."],
+n:"Tonight we start the Google Cloud build. Same project, same data, different cloud. Look at the diagram: the adjuster asks in a chat screen, the agent calls MCP tools, which read a PostgreSQL database for facts and a vector index for policy language. Every box lights up when we reach the step that builds it. No Dataproc, no Dataflow, no BigQuery skills needed: Python and a handful of Google Cloud services."},
+{p:0,t:"The architecture in one picture",o:"All",f:["src","blob","py","sql","di","aoai","srch","mcp","agent","ui"],e:["src_blob","blob_py","py_sql","blob_di","di_aoai","aoai_srch","sql_mcp","srch_mcp","mcp_agent","agent_ui"],
+why:"Two lanes feed the agent. Structured lane: CSV → Cloud Storage bronze → Python cleaning → silver → gold → Cloud SQL for PostgreSQL. Knowledge lane: PDFs → Cloud Storage → Document AI Layout Parser → chunks → Vertex AI embeddings → pgvector index (also in Cloud SQL).",
+do:["Trace both lanes on the diagram","Note the core services: Cloud Storage, Cloud SQL for PostgreSQL (+ pgvector), Document AI, Vertex AI (Gemini + embeddings), Cloud Run, Secret Manager","Agree that Bronze/Silver/Gold are simply three buckets (or prefixes) in Cloud Storage"],
+out:"A shared mental model of two lanes meeting at the agent.",chk:"Each group can redraw the diagram from memory.",
+err:["Thinking Bronze/Silver/Gold needs BigQuery or Dataproc. Here it is buckets + Python."],
+n:"Two lanes. Structured data: CSV files land in Cloud Storage, Python cleans them through bronze, silver and gold, and the result goes into Cloud SQL for PostgreSQL. Knowledge: PDFs go through Document AI's Layout Parser, get cut into chunks, turned into vectors by a Vertex AI embedding model, and stored with pgvector. A nice GCP simplification: facts and vectors can live in the same PostgreSQL database."},
+{p:0,t:"Teams and ownership",o:"All",f:["src","blob","srch","mcp","agent","ui","gha"],e:[],
+why:"Six groups build in parallel. Clear ownership stops groups waiting for each other.",
+do:["G1 Data: steps 18–29 (structured lane)","G2 RAG: steps 30–39 (knowledge lane)","G3 Agents: steps 43–46","G4 MCP: steps 40–42","G5 Platform: steps 7–17 and 50–54","G6 Evals + UI: steps 47–49, and evals all along","Pick a group lead and a GitHub owner per group"],
+out:"A group-to-steps table pinned in the repo README.",chk:"Every step 1–55 has exactly one owning group.",
+err:["Two groups building the same thing. Use the table."],
+n:"Same ownership as the Azure edition. G5 opens the road: project, services, repo. G1 and G2 build the two data lanes in parallel. G4 wraps them in MCP tools, G3 builds the agent, G6 measures everything and builds the chat screen."},
+{p:0,t:"Tour the structured source files",o:"G1 (all read)",f:["src"],e:[],
+why:"You cannot clean data you have not looked at. The POC zip has 15 tables in two versions: dirty (bronze) and clean (gold, for comparison).",
+do:["Open bronze/csv/claim.csv in Excel: look at claim_status, loss_date, peril_code","Open gold/csv/claim.csv: what clean looks like","Open bronze/data_quality_answer_key.csv: every planted problem","Open the CDC file: op = I/U, lsn = order","Open ERD.png"],
+code:"import pandas as pd\nraw = pd.read_csv('bronze/csv/claim.csv', dtype=str)\nprint(raw.shape)\nprint(raw['claim_status'].value_counts().head(10))\nkey = pd.read_csv('bronze/data_quality_answer_key.csv')\nprint(key.issue_type.value_counts())",
+out:"A list of problems you saw, by table.",chk:"G1 can name at least 6 issue types.",
+err:["Saving raw files from Excel: Excel changes dates. Never save raw files from Excel."],
+n:"Open the CSV files: bronze is messy, gold is the answer, and the answer key lists every planted problem so you can grade your own cleaning. Never save raw files from Excel."},
+{p:0,t:"Tour the PDFs and the catalog",o:"G2 (all read)",f:["src"],e:[],
+why:"PDFs hold the contract language. doc_catalog.csv tells you what each file is, its sections, sample questions and how to chunk it.",
+do:["Open docs/doc_catalog.csv","Open policy_forms/PHM-HO3_01_23.pdf: find SECTION 5 Exclusions","Compare the 2019 edition mold limit ($5,000 vs $10,000)","Open a denial letter and a scanned PDF (no selectable text)"],
+out:"Each student knows the 7 document types.",chk:"G2 can answer: which document says flood is excluded, and which section?",
+err:["Treating declarations as knowledge: they hold PII and the same numbers are in the tables."],
+n:"Open the catalog first, then the 2023 homeowners form, Section 5. Compare the mold limit with the 2019 edition. That difference is why our search filters by edition. Scanned PDFs have no text, so they need OCR."},
+{p:0,t:"Define success before building",o:"G6 + all leads",f:["ls"],e:[],
+why:"\"Done\" must be measurable.",
+do:["Data gates: 0 FK violations, totals reconcile, 0 unmasked SSNs","Retrieval: recall@5 ≥ 90%","Answers: groundedness ≥ 95%, citation ≥ 98%, escalation miss = 0","Latency < 5 s","Commit docs/success_criteria.md"],
+out:"success_criteria.md committed.",chk:"Every metric has an owner and a measurement method.",
+err:["Vague goals like 'good answers'."],
+n:"Same targets as on Azure, because the business goal doesn't depend on the cloud: clean data, the right section in the top five, grounded and cited answers, and never a missed escalation."},
+// ---------------- PHASE 1
+{p:1,t:"Project, billing and budget alerts",o:"G5",f:["cost","portal"],e:[],
+why:"Protect money first. One GCP project per group keeps billing and cleanup simple.",
+do:["Create project phm-g1 (or use the class project) and link the billing account","Billing → Budgets & alerts → Create: e.g. $50/month per group, alerts at 50/80/100%","Install the gcloud CLI and set the project"],
+code:"gcloud auth login\ngcloud projects create phm-g1-<unique> --name=\"PHM G1\"\ngcloud billing projects link phm-g1-<unique> --billing-account=<BILLING_ID>\ngcloud config set project phm-g1-<unique>",
+out:"A project with billing and a budget.",chk:"Budget visible in Billing; alert email recipients set.",
+err:["Project IDs are global and permanent: add a unique suffix."],
+n:"In Google Cloud the unit of isolation is the project. One project per group, linked to billing, with a budget and alerts at fifty, eighty and one hundred percent. Project IDs are global, so add a unique suffix."},
+{p:1,t:"Enable APIs, choose a region, naming",o:"G5",f:["portal"],e:[],
+why:"In GCP every service API must be enabled first. One region for everything keeps latency and data residency simple.",
+do:["Choose one region with Vertex AI Gemini, Document AI and Cloud SQL (e.g. us-central1; Document AI processors use a multi-region location such as 'us')","Enable APIs: storage, sqladmin, documentai, aiplatform, run, secretmanager, cloudbuild, artifactregistry, cloudscheduler, iamcredentials","Naming: gs://phm-g1-bronze … , sql instance phm-g1-sql, service accounts sa-pipeline, sa-app"],
+code:"gcloud services enable storage.googleapis.com sqladmin.googleapis.com documentai.googleapis.com \\\n  aiplatform.googleapis.com run.googleapis.com secretmanager.googleapis.com cloudbuild.googleapis.com \\\n  artifactregistry.googleapis.com cloudscheduler.googleapis.com iamcredentials.googleapis.com\ngcloud config set run/region us-central1",
+out:"All required APIs enabled.",chk:"gcloud services list --enabled shows them.",
+err:["PERMISSION_DENIED ... API has not been used in project: you forgot to enable that API."],
+n:"Google Cloud requires you to switch on each service's API before using it. One command enables everything we need. Pick one region for all services."},
+{p:1,t:"Cloud Storage: bronze, silver, gold, docs",o:"G5",f:["blob"],e:[],
+why:"Cloud Storage is our lake. Four buckets = three medallion layers + documents.",
+do:["Create buckets with uniform bucket-level access, same region","Give your user roles/storage.objectAdmin on the buckets"],
+code:"for b in bronze silver gold docs; do\n  gcloud storage buckets create gs://phm-g1-$b --location=us-central1 --uniform-bucket-level-access\ndone\ngcloud storage ls",
+out:"Four buckets.",chk:"gcloud storage ls lists all four.",
+err:["Bucket names are global: add your group/unique suffix."],
+n:"Four buckets: bronze, silver, gold and docs. Bucket names are global across all of Google Cloud, so include your group and a suffix."},
+{p:1,t:"Secret Manager",o:"G5",f:["kv","mi"],e:[],
+why:"Passwords and keys never go in code or GitHub.",
+do:["Store the database password (if not using IAM DB auth) and the LangSmith API key","Grant roles/secretmanager.secretAccessor to the service accounts that need them"],
+code:"printf 'S3cret!' | gcloud secrets create db-password --data-file=-\n\n# python\nfrom google.cloud import secretmanager\nsm = secretmanager.SecretManagerServiceClient()\npwd = sm.access_secret_version(name=f'projects/{PROJECT}/secrets/db-password/versions/latest').payload.data.decode()",
+out:"Secrets stored and readable by code.",chk:"Snippet returns a value (print len(), not the secret).",
+err:["PermissionDenied: missing secretAccessor role."],
+n:"Secret Manager is Google's key vault. Code reads secrets at run time with your login on a laptop or a service account in the cloud. Even better: use IAM database authentication and skip the password entirely."},
+{p:1,t:"Vertex AI: Gemini and embeddings",o:"G5 → G2, G3",f:["aoai"],e:[],
+why:"Embeddings turn text into vectors for search; Gemini writes answers. No deployment step: models are called by name.",
+do:["Embedding model: gemini-embedding-001 with output_dimensionality=768 (fits pgvector HNSW indexes)","Chat model: a current GA Gemini Flash model from the model versions page (check retirement dates; older 2.5 models retire in late 2026)","Give your user roles/aiplatform.user"],
+code:"from google import genai\nfrom google.genai import types\nclient = genai.Client(vertexai=True, project=PROJECT, location='us-central1')\nr = client.models.embed_content(model='gemini-embedding-001', contents='flood is excluded',\n        config=types.EmbedContentConfig(output_dimensionality=768, task_type='RETRIEVAL_DOCUMENT'))\nprint(len(r.embeddings[0].values))   # 768",
+out:"Embedding call works.",chk:"Snippet prints 768.",
+err:["404 model not found: retired model id or wrong region.","Using 3072 dimensions with an HNSW index: pgvector HNSW supports at most 2,000 dimensions; use 768."],
+n:"On Google Cloud you don't deploy models; you call them by name. gemini-embedding-001 gives vectors; we ask for 768 numbers so they fit a fast pgvector index. For the chat model, check the Vertex AI model versions page and pick a current stable Gemini Flash, because older versions retire."},
+{p:1,t:"Document AI and Cloud SQL for PostgreSQL",o:"G5",f:["di","sql","srch"],e:[],
+why:"Document AI's Layout Parser reads PDFs (headings, tables, OCR) and can chunk them. Cloud SQL for PostgreSQL holds gold tables and, with pgvector, the knowledge index.",
+do:["Document AI → Create processor → Layout Parser (location 'us'); note the processor ID","Create Cloud SQL PostgreSQL (Enterprise edition, small shared-core or 1 vCPU for the POC), private IP optional, enable IAM database authentication","Create database phm; enable extensions vector (and optionally google_ml_integration)"],
+code:"gcloud sql instances create phm-g1-sql --database-version=POSTGRES_16 --region=us-central1 \\\n  --tier=db-custom-1-3840 --database-flags=cloudsql.iam_authentication=on\ngcloud sql databases create phm --instance=phm-g1-sql\n-- then in psql:\nCREATE EXTENSION IF NOT EXISTS vector;",
+out:"A Layout Parser processor and a PostgreSQL database with pgvector.",chk:"SELECT extversion FROM pg_extension WHERE extname='vector'; returns a version.",
+err:["Leaving a large Cloud SQL tier running 24/7: stop the instance when not in use."],
+n:"Two more services. Document AI's Layout Parser reads PDFs, understands headings and tables, does OCR for scans, and can even chunk by layout. Cloud SQL for PostgreSQL holds our gold tables, and with the pgvector extension the same database stores our knowledge vectors. Our POC already ships PostgreSQL DDL, so this is a natural fit."},
+{p:1,t:"Service accounts and IAM",o:"G5",f:["mi","kv","blob","aoai","sql"],e:[],
+why:"Services act as service accounts with only the roles they need. No key files.",
+do:["sa-pipeline: storage.objectAdmin, cloudsql.client, cloudsql.instanceUser, documentai.apiUser, aiplatform.user, secretmanager.secretAccessor","sa-app (Cloud Run): cloudsql.client, cloudsql.instanceUser, aiplatform.user, secretmanager.secretAccessor","Add both as IAM database users in Cloud SQL","Never download JSON keys; use your login locally and attached service accounts in the cloud"],
+code:"gcloud iam service-accounts create sa-app --display-name=\"PHM app\"\nfor r in roles/cloudsql.client roles/cloudsql.instanceUser roles/aiplatform.user roles/secretmanager.secretAccessor; do\n  gcloud projects add-iam-policy-binding $PROJECT --member=serviceAccount:sa-app@$PROJECT.iam.gserviceaccount.com --role=$r\ndone\ngcloud sql users create sa-app@$PROJECT.iam --instance=phm-g1-sql --type=cloud_iam_service_account",
+out:"Two service accounts with least-privilege roles.",chk:"IAM page lists the roles; Cloud SQL Users lists both IAM users.",
+err:["Downloading service-account JSON keys: a leak risk. Use attached identities and Workload Identity Federation."],
+n:"Service accounts are Google's managed identities. One for the data pipeline, one for the app, each with only the roles it needs. We never download key files; on laptops we use our own login, in the cloud the service account is attached to the job or service."},
+// ---------------- PHASE 2
+{p:2,t:"Developer laptop setup",o:"All (G5 helps)",f:["dev"],e:[],
+why:"Same tools everywhere.",
+do:["Install Python 3.11+, VS Code, Git, gcloud CLI","gcloud auth application-default login (gives Python your credentials)","Create a virtual environment and install requirements"],
+code:"python -m venv .venv && source .venv/bin/activate\npip install pandas pyarrow google-cloud-storage google-cloud-secret-manager google-cloud-documentai \\\n  google-genai \"cloud-sql-python-connector[pg8000]\" sqlalchemy pgvector \\\n  langgraph langchain-google-genai mcp streamlit langsmith python-dotenv\ngcloud auth application-default login",
+out:"Imports work.",chk:"Every student runs the step 11 embedding snippet.",
+err:["DefaultCredentialsError: run gcloud auth application-default login."],
+n:"Same tools for everyone. The important command is application-default login: it lets the Python libraries use your Google login without any key file."},
+{p:2,t:"GitHub repository structure",o:"G5",f:["gh"],e:[],
+why:"One repo, one folder per area.",
+do:["Create repo phm-claims-copilot-gcp","Folders as below; README with ownership table","Protect main: PR + 1 review"],
+code:"phm-claims-copilot-gcp/\n├─ data_pipeline/   # G1\n├─ knowledge/       # G2\n├─ mcp_servers/     # G4\n├─ agent/           # G3\n├─ evals/  ui/      # G6\n├─ infra/           # G5 scripts / terraform (optional)\n├─ .github/workflows/\n├─ requirements.txt  .env.example  Dockerfile  README.md",
+out:"Repo with branch protection.",chk:"A test PR from each group merges after review.",
+err:["Everyone pushing to main."],
+n:"Same repository layout as the Azure edition. Branch protection on main, every change through a reviewed pull request."},
+{p:2,t:"Configuration and secrets in code",o:"G5",f:["dev","kv"],e:[],
+why:"Endpoints change per group; secrets must never be committed.",
+do:["Create .env.example (no secrets)","Add .env to .gitignore","config.py reads env vars; secrets from Secret Manager"],
+code:"# .env.example\nPROJECT=phm-g1-xxxx\nREGION=us-central1\nBUCKET_PREFIX=phm-g1\nSQL_INSTANCE=phm-g1-xxxx:us-central1:phm-g1-sql\nDB_NAME=phm\nDB_USER=you@example.com          # IAM database user\nDOCAI_LOCATION=us\nDOCAI_PROCESSOR=<layout-parser-id>\nEMBED_MODEL=gemini-embedding-001\nCHAT_MODEL=<current GA Gemini Flash id>",
+out:"config.py imported by every script.",chk:"git grep finds no secrets.",
+err:["Hard-coding the chat model id in many files: one env var makes upgrades easy."],
+n:"Endpoints and model names go in environment variables. Keeping the chat model in one variable matters on GCP because model versions retire; switching is then a one-line change."},
+{p:2,t:"Team workflow and contracts",o:"All leads",f:["gh"],e:[],
+why:"Contracts let groups build in parallel.",
+do:["G1→G4: gold views v_claim_summary, v_policy_coverage","G2→G4: table policy_chunks and its columns (step 35)","G4→G3: MCP tool names and shapes (step 40)","G6→all: eval dataset format","Commit docs/contracts.md"],
+out:"docs/contracts.md approved.",chk:"Contract changes need approval from both groups.",
+err:["Renaming a column without telling the consumer group."],
+n:"Write down the promises between groups on day one: view names, the chunk table, the tool definitions and the eval format."},
+// ---------------- PHASE 3
+{p:3,t:"Land raw files in Bronze",o:"G1",f:["src","blob"],e:["src_blob"],
+why:"Bronze is an untouched copy. We can always replay from here.",
+do:["Upload bronze CSVs to gs://phm-g1-bronze/claims/2026-06-30/","Upload the CDC file to gs://phm-g1-bronze/cdc/2026-07-01/","Never edit bronze"],
+code:"gcloud storage cp ./poc_dataset/bronze/csv/*.csv gs://phm-g1-bronze/claims/2026-06-30/\ngcloud storage cp ./poc_dataset/bronze/cdc_day1_2026-07-01/*.csv gs://phm-g1-bronze/cdc/2026-07-01/",
+out:"16 files in bronze by load date.",chk:"gcloud storage ls -r gs://phm-g1-bronze shows 16 objects.",
+err:["Uploading to the bucket root: use dated prefixes."],
+n:"Copy the raw files into the bronze bucket under a dated folder. Bronze is never edited; it's our safety net."},
+{p:3,t:"Read Bronze with Python (all text)",o:"G1",f:["blob","py"],e:["blob_py"],
+why:"Read everything as text first; converting early hides problems.",
+do:["Write data_pipeline/io.py","Read with dtype=str; add _source_file and _ingest_ts","Write parquet back to silver/gold buckets"],
+code:"import io, pandas as pd\nfrom google.cloud import storage\ngcs = storage.Client()\ndef read_csv(bucket, path):\n    b = gcs.bucket(bucket).blob(path).download_as_bytes()\n    df = pd.read_csv(io.BytesIO(b), dtype=str, keep_default_na=False)\n    df['_source_file'] = f'gs://{bucket}/{path}'; df['_ingest_ts'] = pd.Timestamp.utcnow()\n    return df\ndef write_parquet(df, bucket, path):\n    buf = io.BytesIO(); df.to_parquet(buf, index=False)\n    gcs.bucket(bucket).blob(path).upload_from_string(buf.getvalue())",
+out:"Functions that read any bronze table.",chk:"read_csv('phm-g1-bronze','claims/2026-06-30/claim.csv') shows about 15,075 rows.",
+err:["Forgetting dtype=str."],
+n:"Same idea as on Azure: read as text, add audit columns. Only the storage library changes."},
+{p:3,t:"Silver 1: remove duplicates",o:"G1",f:["py","blob"],e:["blob_py"],
+why:"Duplicates double-count money and claims.",
+do:["Drop exact duplicates (excluding audit columns)","Keep one row per primary key","Log drops per table"],
+code:"def dedupe(df, pk):\n    before = len(df)\n    df = df.drop_duplicates(subset=[c for c in df.columns if not c.startswith('_')])\n    df = df.drop_duplicates(subset=[pk], keep='first')\n    print(f'{pk}: dropped {before-len(df)}'); return df",
+out:"One row per key.",chk:"Drops match DUPLICATE_ROW counts in the answer key.",
+err:["Including _ingest_ts in the duplicate check."],
+n:"One row per key. Compare your drop counts with the answer key."},
+{p:3,t:"Silver 2: fix types, dates, money, text",o:"G1",f:["py"],e:["blob_py"],
+why:"The same value arrives in different shapes.",
+do:["Trim + upper-case codes","Parse ISO, MM/DD/YYYY and ISO-with-time dates","Money text → numbers","Ids → integers"],
+code:"def clean_status(s): return s.str.strip().str.upper()\ndef parse_date(s):\n    s = s.str.replace('T00:00:00','',regex=False).str.strip()\n    a = pd.to_datetime(s, format='%Y-%m-%d', errors='coerce')\n    b = pd.to_datetime(s, format='%m/%d/%Y', errors='coerce')\n    return a.fillna(b).dt.date\ndef money(s): return pd.to_numeric(s.str.replace(r'[$,]','',regex=True), errors='coerce')",
+out:"Typed silver DataFrames.",chk:"No NaN dates where bronze had a value.",
+err:["dayfirst=True: our files are month-first."],
+n:"Standardise statuses, dates and money. Month-first dates in our files."},
+{p:3,t:"Silver 3: validate and quarantine",o:"G1",f:["py","blob"],e:["blob_py"],
+why:"Bad rows must not reach gold; quarantine them with a reason.",
+do:["Orphan policy_id, invalid peril_code, negative amounts","Write bad rows to gs://phm-g1-silver/quarantine/ with _dq_issue"],
+code:"issues = [('ORPHAN_FOREIGN_KEY', ~claim.policy_id.isin(policy.policy_id)),\n          ('INVALID_CODE', ~claim.peril_code.isin(peril.peril_code)),\n          ('NEGATIVE_AMOUNT', pd.to_numeric(claim.gross_loss_estimate) < 0)]\nq = pd.concat([claim[m].assign(_dq_issue=n) for n, m in issues])\nbad = issues[0][1] | issues[1][1] | issues[2][1]\nwrite_parquet(q, 'phm-g1-silver', 'quarantine/claim.parquet'); claim = claim[~bad]",
+out:"Good rows in silver, bad rows in quarantine.",chk:"Quarantine counts ≈ answer key.",
+err:["Deleting bad rows."],
+n:"Unfixable rows go to quarantine with a reason, never silently deleted."},
+{p:3,t:"Silver 4: mask PII",o:"G1",f:["py"],e:["blob_py"],
+why:"SSNs and DOBs must never reach the agent, the index or logs.",
+do:["Mask insured.ssn to last 4","Regex-mask SSNs in claim_note.note_text","Optional: Cloud DLP (Sensitive Data Protection) to detect names in text"],
+code:"import re\nSSN = re.compile(r'\\b\\d{3}-\\d{2}-(\\d{4})\\b')\ndef mask(t): return SSN.sub(r'***-**-\\1', t) if isinstance(t, str) else t\nnote['note_text'] = note['note_text'].map(mask); insured['ssn'] = insured['ssn'].map(mask)\nassert not note.note_text.str.contains(r'\\b\\d{3}-\\d{2}-\\d{4}\\b').any()",
+out:"Zero unmasked SSNs.",chk:"Assert passes.",
+err:["Forgetting free-text notes."],
+n:"Mask SSNs in the column and inside notes. On Google Cloud, Sensitive Data Protection, formerly Cloud DLP, can also find names and phone numbers in free text."},
+{p:3,t:"Score your cleaning with the answer key",o:"G1 + G6",f:["py","ls"],e:[],
+why:"Turn 'I think it's clean' into a number.",
+do:["Log every fix/quarantine","Join with the answer key","Recall per issue type"],
+code:"key = pd.read_csv('data_quality_answer_key.csv')\nfound = pd.DataFrame(my_log, columns=['table_name','record_key','column_name','issue_type'])\nm = key.astype(str).merge(found.astype(str), on=['table_name','record_key','issue_type'], how='left', indicator=True)\nprint(m.groupby('issue_type')._merge.apply(lambda s: (s=='both').mean()).round(3))",
+out:"Recall table.",chk:"≥ 95% per issue type.",
+err:["Comparing int and str keys."],
+n:"Grade yourselves against the answer key: ninety-five percent or better for every type of problem."},
+{p:3,t:"Apply CDC (inserts and updates)",o:"G1",f:["py","blob"],e:["blob_py"],
+why:"Apply daily changes in lsn order.",
+do:["Sort by lsn","I/U → upsert by claim_id; D → delete","Write new silver claim"],
+code:"chg = read_csv('phm-g1-bronze','cdc/2026-07-01/claim_changes.csv').sort_values('lsn', key=lambda s: s.astype(int))\nbase = claim.set_index('claim_id')\nfor _, r in chg.iterrows():\n    row = r.drop(['op','lsn','change_ts'])\n    if r.op in ('I','U'): base.loc[r.claim_id] = row.drop('claim_id')\n    elif r.op == 'D': base = base.drop(r.claim_id, errors='ignore')\nclaim = base.reset_index()",
+out:"50 new claims, 60 closed.",chk:"Counts match.",
+err:["Applying out of order."],
+n:"Changes arrive daily; sort by lsn and apply inserts, updates and deletes."},
+{p:3,t:"Build Gold tables",o:"G1",f:["py","blob"],e:["blob_py"],
+why:"Gold = the trusted 15 tables.",
+do:["Select final columns (match gold/csv headers)","Write gs://phm-g1-gold/<table>.parquet","Compare with reference gold"],
+code:"ref = pd.read_parquet('poc_dataset/gold/parquet/claim.parquet')\nmine = claim[ref.columns]\nprint(len(mine), len(ref))\nwrite_parquet(mine, 'phm-g1-gold', 'claim.parquet')",
+out:"15 gold parquet files.",chk:"Same columns as reference.",
+err:["Audit columns leaking into gold."],
+n:"Gold matches the reference in the zip, except the CDC-changed claims."},
+{p:3,t:"Load Gold into Cloud SQL (PostgreSQL)",o:"G1 → G4",f:["py","sql"],e:["py_sql"],
+why:"Fast, exact lookups for the MCP claims tool. Our POC ships PostgreSQL DDL, so the schema runs as-is.",
+do:["Run sql/schema_postgres.sql (creates schema phm_poc with PK/FK)","Load tables parent-first with the Cloud SQL Python Connector (IAM auth)"],
+code:"from google.cloud.sql.connector import Connector\nimport sqlalchemy as sa\nconn = Connector()\neng = sa.create_engine('postgresql+pg8000://', creator=lambda: conn.connect(\n    SQL_INSTANCE, 'pg8000', user=DB_USER, db='phm', enable_iam_auth=True))\nwith eng.begin() as c: c.exec_driver_sql(open('sql/schema_postgres.sql').read())\nfor t in ORDER:\n    pd.read_parquet(f'gs://phm-g1-gold/{t}.parquet').to_sql(t, eng, schema='phm_poc', if_exists='append', index=False, chunksize=5000, method='multi')",
+out:"15 tables in Cloud SQL.",chk:"SELECT COUNT(*) FROM phm_poc.claim matches silver.",
+err:["FATAL: password authentication failed: IAM DB auth flag off or user not created as IAM user.","Reading gs:// paths in pandas needs gcsfs: pip install gcsfs."],
+n:"Gold goes into Cloud SQL for PostgreSQL. Because our dataset already includes PostgreSQL DDL, the schema runs unchanged. The Cloud SQL connector handles secure connections and IAM login, so there's no password."},
+{p:3,t:"Agent-friendly SQL views",o:"G1 + G4",f:["sql","mcp"],e:["sql_mcp"],
+why:"One row per claim with everything the agent needs; no joins written by the model.",
+do:["Create v_claim_summary and v_policy_coverage (no PII)","Grant SELECT on views to sa-app"],
+code:"CREATE VIEW phm_poc.v_claim_summary AS\nSELECT c.claim_number, c.claim_status, c.loss_date, c.report_date, c.peril_code,\n       p.policy_number, p.product_code, f.form_number, a.first_name||' '||a.last_name AS adjuster,\n       a.authority_limit, c.attorney_rep_flag, c.litigation_flag, c.fraud_score,\n       cc.coverage_decision, cc.form_reference, cc.deductible_applied, cc.payable_amount,\n       c.total_paid_indemnity, c.outstanding_reserve, c.total_incurred\nFROM phm_poc.claim c JOIN phm_poc.policy p USING (policy_id)\nJOIN phm_poc.policy_form f ON f.form_id = p.form_id\nJOIN phm_poc.adjuster a ON a.adjuster_id = c.assigned_adjuster_id\nJOIN LATERAL (SELECT * FROM phm_poc.claim_coverage x WHERE x.claim_id = c.claim_id ORDER BY claim_coverage_id LIMIT 1) cc ON true;",
+out:"Two views.",chk:"CLM-0006369 → FLOOD, EXCLUDED, Section 5.3(a).",
+err:["Exposing SSN in views."],
+n:"The agent's menu: one row per claim with status, form edition, decision, section and money. PostgreSQL uses LATERAL where SQL Server used CROSS APPLY."},
+{p:3,t:"Data quality gates",o:"G1 + G6",f:["sql","py","ls"],e:[],
+why:"If a gate fails, the load fails.",
+do:["Row counts, unique keys, no orphans, totals reconcile, no SSNs"],
+code:"checks = {\n 'pk_unique': 'SELECT COUNT(*) - COUNT(DISTINCT claim_id) FROM phm_poc.claim',\n 'orphans':   'SELECT COUNT(*) FROM phm_poc.claim c LEFT JOIN phm_poc.policy p USING(policy_id) WHERE p.policy_id IS NULL',\n 'reconcile': 'SELECT COUNT(*) FROM phm_poc.claim WHERE ABS(total_incurred-(total_paid_indemnity+total_paid_expense+outstanding_reserve))>0.02',\n 'ssn':       \"SELECT COUNT(*) FROM phm_poc.claim_note WHERE note_text ~ '\\\\d{3}-\\\\d{2}-\\\\d{4}'\"}\nwith eng.connect() as c:\n    for k, q in checks.items():\n        n = c.execute(sa.text(q)).scalar(); assert n == 0, f'{k} failed: {n}'",
+out:"dq.py exits non-zero on failure.",chk:"All checks print 0.",
+err:["Running gates after publishing."],
+n:"Automatic checks before gold is published. PostgreSQL's regex operator makes the SSN check one line."},
+// ---------------- PHASE 4
+{p:4,t:"Land PDFs in Cloud Storage",o:"G2",f:["src","blob"],e:["src_blob"],
+why:"Document AI and the no-code search data store both read PDFs from Cloud Storage.",
+do:["Upload forms, endorsements, SOPs, bulletins, letters, scans to gs://phm-g1-docs/","Leave declarations out (PII)","Upload doc_catalog.csv"],
+code:"for f in policy_forms endorsements sops cat_bulletins claim_letters scanned; do\n  gcloud storage cp ./poc_dataset/docs/$f/*.pdf gs://phm-g1-docs/$f/\ndone",
+out:"82 PDFs in the docs bucket.",chk:"Counts match doc_catalog.csv.",
+err:["Indexing declarations: PII leaks."],
+n:"Upload the PDFs to the docs bucket, without the declarations."},
+{p:4,t:"Two ways to build the knowledge index",o:"G2",f:["blob","srch","di","aoai"],e:["blob_di","di_aoai","aoai_srch"],
+why:"No-code way: a Vertex AI Search data store (shown as Agent Search in newer consoles) ingests the bucket with the layout parser and chunking. Python way: Document AI Layout Parser → our section chunks → embeddings → pgvector, with edition metadata and exact citations.",
+do:["No-code: create a search app + data store from Cloud Storage, layout parser + chunking on","Python: build policy_chunks in Cloud SQL (steps 33–37)","Compare both on the retrieval test"],
+out:"Decision recorded: final index = pgvector table policy_chunks.",chk:"Both exist; retrieval test run on both.",
+err:["Expecting the no-code store to filter by our form_number unless you add metadata."],
+n:"Two ways again. Google's no-code search data store can ingest the whole bucket, parse layouts and chunk documents for retrieval. The Python way gives us full control: section chunks with edition metadata in our own pgvector table. Quick win first, then the real system."},
+{p:4,t:"No-code way: search data store from Cloud Storage",o:"G2",f:["blob","srch"],e:["aoai_srch"],
+why:"A working RAG search in minutes, no code.",
+do:["Console → Vertex AI Search / Agent Search (AI Applications) → Create app → Search","Create data store → Cloud Storage → gs://phm-g1-docs/*","Document processing: Layout parser, enable chunking for RAG","Wait for import; test 'Is flood covered under HO-3?' in Preview"],
+out:"A search app with chunked documents.",chk:"Preview returns the storm-surge exclusion chunk.",
+err:["Layout parser option missing: it is available only when document chunking for RAG is enabled.","Import still running: large imports take a while; check the Activity tab."],
+n:"In the console, create a search app with a Cloud Storage data store, choose the layout parser and turn on chunking. After the import, try the flood question in Preview. Product names in this area have changed several times; look for Vertex AI Search, Agent Search or AI Applications."},
+{p:4,t:"Python way 1: Document AI Layout Parser",o:"G2",f:["blob","di"],e:["blob_di"],
+why:"The Layout Parser detects headings, paragraphs, tables (OCR for scans) and can return layout-aware chunks that keep their ancestor headings.",
+do:["Call the Layout Parser processor for each PDF in gs://phm-g1-docs","Ask for chunks with include_ancestor_headings","Save results to gs://phm-g1-silver/docs/<doc_id>.json"],
+code:"from google.cloud import documentai_v1 as dai\nfrom google.api_core.client_options import ClientOptions\ndc = dai.DocumentProcessorServiceClient(client_options=ClientOptions(api_endpoint='us-documentai.googleapis.com'))\nname = dc.processor_path(PROJECT, 'us', DOCAI_PROCESSOR)\ndef parse(gcs_uri):\n    req = dai.ProcessRequest(name=name, gcs_document=dai.GcsDocument(gcs_uri=gcs_uri, mime_type='application/pdf'),\n        process_options=dai.ProcessOptions(layout_config=dai.ProcessOptions.LayoutConfig(\n            chunking_config=dai.ProcessOptions.LayoutConfig.ChunkingConfig(chunk_size=400, include_ancestor_headings=True))))\n    return dc.process_document(request=req).document.chunked_document.chunks",
+out:"Layout chunks per PDF with headings.",chk:"Scanned PDFs return text chunks.",
+err:["Wrong endpoint for location 'us' vs 'eu'.","Online processing has page limits; use batch processing for large files."],
+n:"Document AI's Layout Parser reads each PDF, including scans, and can return chunks that remember their headings. We save the result to the silver bucket."},
+{p:4,t:"Python way 2: section-aligned chunks + metadata",o:"G2",f:["py"],e:[],
+why:"We want one numbered section per chunk for exact citations. Group layout chunks by their section heading; split long sections at sub-clauses.",
+do:["Read each chunk's heading context (ancestor headings) to find its SECTION","Merge chunks of the same section; if > ~350 words, split at 5.1, 5.2 …","Prefix [Document title] [Section title]; add doc_id, doc_type, form_number, product_code, edition_date from doc_catalog.csv"],
+code:"import re, collections\ndef section_chunks(chunks, meta):\n    groups = collections.OrderedDict()\n    for ch in chunks:\n        m = re.search(r'(SECTION \\d+[^\\n]*|PART [A-Z][^\\n]*|GENERAL [A-Z ]+)', ch.content)\n        key = m.group(1).strip() if m else 'Introduction'\n        groups.setdefault(key, []).append(ch.content)\n    out = []\n    for title, parts in groups.items():\n        body = '\\n'.join(parts)\n        units = [body] if len(body.split()) <= 350 else re.split(r'\\n(?=\\d+\\.\\d+ )', body)\n        out += [{**meta, 'section_title': title, 'content': f\"[{meta['title']}] [{title}]\\n{u.strip()}\"} for u in units]\n    return out",
+out:"≈200 chunks with metadata.",chk:"Compare with rag/chunks.jsonl: similar count and boundaries.",
+err:["Fixed-size chunks that cut Section 5.3 in half."],
+n:"The parser's chunks are layout-aware; we regroup them so that each numbered section is one chunk, splitting long ones at sub-clauses, and add the catalog metadata, especially form number and edition."},
+{p:4,t:"Index design: pgvector table",o:"G2 → G4",f:["srch","sql"],e:[],
+why:"The chunk table is a contract with G4. Vectors + metadata + full-text in one PostgreSQL table enables hybrid search.",
+do:["Create table phm_poc.policy_chunks","HNSW index on the vector (cosine)","GIN index on a tsvector column for keyword search","B-tree index on form_number"],
+code:"CREATE TABLE phm_poc.policy_chunks (\n  chunk_id TEXT PRIMARY KEY, doc_id TEXT, doc_type TEXT, form_number TEXT, product_code TEXT,\n  edition_date DATE, section_title TEXT, claim_number TEXT, content TEXT,\n  content_tsv tsvector GENERATED ALWAYS AS (to_tsvector('english', content)) STORED,\n  embedding vector(768));\nCREATE INDEX ON phm_poc.policy_chunks USING hnsw (embedding vector_cosine_ops);\nCREATE INDEX ON phm_poc.policy_chunks USING gin (content_tsv);\nCREATE INDEX ON phm_poc.policy_chunks (form_number);",
+out:"Empty policy_chunks table with indexes.",chk:"\\d phm_poc.policy_chunks shows the columns and indexes.",
+err:["vector(3072) with HNSW: exceeds the 2,000-dimension limit; use 768."],
+n:"Our knowledge index is simply a PostgreSQL table: text, a full-text column for keywords, a 768-number vector, and metadata such as form number. One HNSW index for vectors, one GIN index for keywords."},
+{p:4,t:"Python way 3: embed and upsert",o:"G2",f:["aoai","srch","py"],e:["aoai_srch"],
+why:"Each chunk becomes a vector; upsert keeps re-runs idempotent.",
+do:["Embed in batches with task_type RETRIEVAL_DOCUMENT","INSERT … ON CONFLICT (chunk_id) DO UPDATE","Stable chunk_id = doc_id::n"],
+code:"from pgvector.sqlalchemy import Vector  # registers the type\nfor i in range(0, len(chunks), 32):\n    batch = chunks[i:i+32]\n    embs = client.models.embed_content(model='gemini-embedding-001', contents=[c['content'] for c in batch],\n             config=types.EmbedContentConfig(output_dimensionality=768, task_type='RETRIEVAL_DOCUMENT')).embeddings\n    with eng.begin() as c:\n        for ch, e in zip(batch, embs):\n            c.execute(sa.text('''INSERT INTO phm_poc.policy_chunks (chunk_id,doc_id,doc_type,form_number,product_code,section_title,content,embedding)\n              VALUES (:id,:d,:t,:f,:p,:s,:c,:e) ON CONFLICT (chunk_id) DO UPDATE SET content=EXCLUDED.content, embedding=EXCLUDED.embedding'''),\n              dict(id=ch['chunk_id'], d=ch['doc_id'], t=ch['doc_type'], f=ch.get('form_number'), p=ch.get('product_code'),\n                   s=ch['section_title'], c=ch['content'], e=str(list(e.values))))",
+out:"≈200 rows with embeddings.",chk:"SELECT COUNT(*) FROM phm_poc.policy_chunks equals your chunk count.",
+err:["Quota errors: embed in batches and retry with backoff."],
+n:"Embed each chunk and upsert it, so re-running after a PDF changes replaces the old chunks instead of duplicating them."},
+{p:4,t:"Query: filter + hybrid search",o:"G2",f:["srch","aoai"],e:["aoai_srch"],
+why:"Combine keyword (full-text) and vector results with Reciprocal Rank Fusion, filtered to the claim's edition.",
+do:["Embed the question with task_type RETRIEVAL_QUERY","Vector top 50 + keyword top 50 within the edition filter (always include SOPs)","Fuse with RRF; return top 5","Optional: Vertex AI ranking API to re-rank the top 20"],
+code:"SQL = '''WITH v AS (SELECT chunk_id, ROW_NUMBER() OVER (ORDER BY embedding <=> CAST(:q AS vector)) r FROM phm_poc.policy_chunks\n            WHERE form_number = :f OR doc_type = 'SOP' ORDER BY embedding <=> CAST(:q AS vector) LIMIT 50),\n          k AS (SELECT chunk_id, ROW_NUMBER() OVER (ORDER BY ts_rank(content_tsv, plainto_tsquery('english', :t)) DESC) r\n            FROM phm_poc.policy_chunks WHERE (form_number = :f OR doc_type = 'SOP') AND content_tsv @@ plainto_tsquery('english', :t) ORDER BY 2 LIMIT 50)\n     SELECT c.chunk_id, c.doc_id, c.section_title, c.content,\n            COALESCE(1.0/(60+v.r),0)+COALESCE(1.0/(60+k.r),0) AS score\n     FROM phm_poc.policy_chunks c LEFT JOIN v USING(chunk_id) LEFT JOIN k USING(chunk_id)\n     WHERE v.r IS NOT NULL OR k.r IS NOT NULL ORDER BY score DESC LIMIT :n'''\ndef search_policy(q, form_number, n=5):\n    e = client.models.embed_content(model='gemini-embedding-001', contents=q,\n          config=types.EmbedContentConfig(output_dimensionality=768, task_type='RETRIEVAL_QUERY')).embeddings[0].values\n    with eng.connect() as c:\n        return [dict(r) for r in c.execute(sa.text(SQL), dict(q=str(list(e)), f=form_number, t=q, n=n)).mappings()]",
+out:"search_policy() returning ranked chunks.",chk:"Flood question → SECTION 5 - EXCLUSIONS in the top result.",
+err:["Forgetting the edition filter: 2019 and 2023 answers get mixed."],
+n:"Hybrid search in plain SQL: one list ranked by vector similarity, one by keyword relevance, both limited to the right edition, merged with reciprocal rank fusion. If you want an extra boost, Google's ranking API can re-rank the top twenty."},
+{p:4,t:"Measure retrieval: recall@5",o:"G2 + G6",f:["srch","ls"],e:[],
+why:"Prove the right section is found before building the agent.",
+do:["Run rag/retrieval_test_questions.csv through search_policy","Hit = expected doc in top 5","Compare the no-code store vs the pgvector table"],
+code:"tq = pd.read_csv('rag/retrieval_test_questions.csv')\nhits = [r.source_doc_id in [x['doc_id'] for x in search_policy(r.question, DOC_FORM.get(r.source_doc_id) or '')]\n        for r in tq.itertuples()]\nprint('recall@5 =', round(sum(hits)/len(hits), 3))",
+out:"recall@5 report.",chk:"≥ 0.90.",
+err:["SOP questions missing: keep doc_type = 'SOP' in the filter."],
+n:"Recall at five, target ninety percent, measured on both approaches. This is your headline retrieval number."},
+{p:4,t:"Index adjuster notes (optional)",o:"G2",f:["sql","aoai","srch"],e:["aoai_srch"],
+why:"Claim-specific context, masked, filtered by claim_number.",
+do:["Embed masked notes from gold","doc_type = 'CLAIM_NOTE', claim_number set","Query with claim_number filter"],
+out:"Notes searchable per claim.",chk:"Filter returns only that claim's notes.",
+err:["Embedding all notes at once: start with open claims."],
+n:"Optional: add masked adjuster notes to the same table, tagged with the claim number."},
+// ---------------- PHASE 5
+{p:5,t:"MCP tool contracts",o:"G4 (with G3)",f:["mcp"],e:[],
+why:"Clear tools make the agent reliable.",
+do:["get_claim_status(claim_number) → v_claim_summary row","search_policy(question, form_number) → top 5 chunks","create_review_task(claim_number, reasons[]) → task id","Document in docs/contracts.md"],
+code:"get_claim_status   in : {\"claim_number\":\"CLM-0006369\"}\n                   out: {\"claim_status\":\"CLOSED\",\"peril_code\":\"FLOOD\",\"form_number\":\"PHM-HO3 (01 23)\",\"coverage_decision\":\"EXCLUDED\",\"form_reference\":\"Section 5.3(a)\", ...}\nsearch_policy      in : {\"question\":\"Is flood covered?\",\"form_number\":\"PHM-HO3 (01 23)\"}\n                   out: [{\"doc_id\":\"DOC-FORM-F02\",\"section_title\":\"SECTION 5 - EXCLUSIONS\",\"content\":\"...\"}]\ncreate_review_task in : {\"claim_number\":\"CLM-0001234\",\"reasons\":[\"attorney represented\"]}\n                   out: {\"task_id\":\"RT-00017\",\"assigned_to\":\"SUPERVISOR\"}",
+out:"Approved contracts.",chk:"G3 can mock them.",
+err:["Tools returning whole tables."],
+n:"Identical tool contracts to the Azure edition. Only what's behind them changes."},
+{p:5,t:"Build MCP server: claims-db",o:"G4",f:["mcp","sql"],e:["sql_mcp"],
+why:"Wraps Cloud SQL safely.",
+do:["FastMCP server","Validate claim_number","Parameterised query on the view","No PII"],
+code:"from mcp.server.fastmcp import FastMCP\nimport re, sqlalchemy as sa\nmcp = FastMCP('claims-db')\n@mcp.tool()\ndef get_claim_status(claim_number: str) -> dict:\n    \"\"\"Return status, policy, form edition, decision and totals for one claim.\"\"\"\n    if not re.fullmatch(r'CLM-\\d{7}', claim_number): return {'error': 'INVALID_CLAIM_ID_FORMAT'}\n    with eng.connect() as c:\n        r = c.execute(sa.text('SELECT * FROM phm_poc.v_claim_summary WHERE claim_number=:n'), {'n': claim_number}).mappings().first()\n    return {k: (str(v) if v is not None else None) for k, v in r.items()} if r else {'error': 'CLAIM_NOT_FOUND'}\nif __name__ == '__main__': mcp.run(transport='streamable-http')",
+out:"Running claims-db server.",chk:"MCP Inspector returns CLM-0006369; 'abc' → INVALID_CLAIM_ID_FORMAT.",
+err:["String-built SQL: injection risk.","Decimal/date values not JSON serialisable: convert to str."],
+n:"Same safety habits: validate input, parameterised SQL, no personal data. Convert decimals and dates to strings so the JSON is clean."},
+{p:5,t:"Build MCP servers: policy-search and escalation",o:"G4",f:["mcp","srch"],e:["srch_mcp"],
+why:"policy-search wraps step 37; escalation writes a review task.",
+do:["Create table phm_poc.review_task(task_id SERIAL PRIMARY KEY, claim_number TEXT, reasons TEXT, status TEXT, created_ts TIMESTAMPTZ DEFAULT now())","policy-search(question, form_number) → top 5","create_review_task → phm_poc.review_task","Log every call to Cloud Logging"],
+code:"@mcp.tool()\ndef search_policy(question: str, form_number: str) -> list[dict]:\n    \"\"\"Search policy forms, endorsements and SOPs for the given form edition.\"\"\"\n    return [{k: r[k] for k in ('doc_id','section_title','content')} for r in _search(question, form_number)]\n\n@mcp.tool()\ndef create_review_task(claim_number: str, reasons: list[str]) -> dict:\n    \"\"\"Send a claim to a human adjuster with the reasons.\"\"\"\n    with eng.begin() as c:\n        tid = c.execute(sa.text(\"INSERT INTO phm_poc.review_task(claim_number,reasons,status) VALUES(:c,:r,'OPEN') RETURNING task_id\"),\n                        {'c': claim_number, 'r': '; '.join(reasons)}).scalar()\n    return {'task_id': f'RT-{tid:05d}', 'assigned_to': 'SUPERVISOR'}",
+out:"Three tools available.",chk:"review_task rows appear.",
+err:["Returning 50 chunks."],
+n:"Policy-search wraps our hybrid SQL search; escalation inserts a review task. PostgreSQL's RETURNING gives us the new task id."},
+{p:5,t:"LangGraph agent: router and state",o:"G3",f:["agent","mcp","aoai"],e:["mcp_agent","agent_aoai"],
+why:"The agent decides which tools to call and remembers facts.",
+do:["Same graph as the Azure edition: parse → get_claim → escalation → retrieve → answer → guardrails","Chat model: ChatGoogleGenerativeAI with vertexai=True (or the google-genai client)"],
+code:"from langchain_google_genai import ChatGoogleGenerativeAI\nllm = ChatGoogleGenerativeAI(model=CHAT_MODEL, vertexai=True, project=PROJECT, location=REGION, temperature=0)\nfrom langgraph.graph import StateGraph, END\ng = StateGraph(S)\nfor name, fn in [('parse',parse),('get_claim',get_claim),('escalation',check_escalation),('retrieve',retrieve),('answer',answer),('guard',guardrails)]:\n    g.add_node(name, fn)\ng.set_entry_point('parse')\ng.add_conditional_edges('parse', lambda s: 'get_claim' if s.get('claim_number') else 'retrieve')\ng.add_edge('get_claim','escalation'); g.add_edge('escalation','retrieve'); g.add_edge('retrieve','answer')\ng.add_edge('answer','guard'); g.add_edge('guard', END)\napp = g.compile()",
+out:"Compiled graph.",chk:"Flood question reaches END.",
+err:["Using a retired Gemini id: read CHAT_MODEL from config."],
+n:"The agent graph is cloud-independent; only the chat model changes. That's the beauty of LangGraph: the same logic runs on Azure or Google."},
+{p:5,t:"Escalation rules in code",o:"G3",f:["agent","mcp"],e:["mcp_agent"],
+why:"Rules from SOP-06, always enforced in code.",
+do:["Attorney, fraud ≥ 0.80, litigation, over authority → escalate","Call create_review_task"],
+code:"def check_escalation(s):\n    c, r = s['claim'], []\n    if c['attorney_rep_flag'] == 'Y': r.append('attorney represented (SOP-06 2.1)')\n    if float(c['fraud_score']) >= 0.80: r.append('fraud score >= 0.80, SIU referral (SOP-06 2.3)')\n    if c['litigation_flag'] == 'Y': r.append('litigation (SOP-06 2.4)')\n    if float(c['total_incurred']) > float(c['authority_limit']): r.append('over adjuster authority (SOP-06 1.6)')\n    if r: tools.create_review_task(s['claim_number'], r)\n    return {'reasons': r}",
+out:"Code-based escalation.",chk:"12 escalate, 3 controls don't.",
+err:["Asking the LLM whether to escalate."],
+n:"Escalation stays in plain Python, exactly as in the Azure edition."},
+{p:5,t:"Answer with citations and guardrails",o:"G3",f:["agent","aoai"],e:["agent_aoai"],
+why:"Only from retrieved facts and chunks, cite sections, say I don't know.",
+do:["Strict system prompt","Guardrails: citation required, SSN blocked, no approvals"],
+code:"SYSTEM = '''You are a claims assistant. Use ONLY the CLAIM FACTS and POLICY CHUNKS below.\nCite every policy statement as [doc_id, section]. If the sources do not answer, reply \"I don't know.\"\nNever approve payments or deny coverage yourself.'''\ndef answer(s):\n    ctx = f\"CLAIM FACTS:\\n{s.get('claim')}\\n\\nPOLICY CHUNKS:\\n\" + '\\n---\\n'.join(f\"[{c['doc_id']}, {c['section_title']}]\\n{c['content']}\" for c in s['chunks'])\n    return {'answer': llm.invoke([('system', SYSTEM), ('user', ctx + '\\n\\nQUESTION: ' + s['question'])]).content}",
+out:"Grounded, cited answers.",chk:"CLM-0006369 → 'Not covered … [DOC-FORM-F02, SECTION 5 - EXCLUSIONS]'.",
+err:["Stuffing all chunks into the prompt."],
+n:"Same strict prompt and guardrails. Gemini receives only the facts and the top five chunks."},
+{p:5,t:"End-to-end smoke test",o:"G3 + G4",f:["agent","mcp","sql","srch","aoai"],e:["sql_mcp","srch_mcp","mcp_agent","agent_aoai"],
+why:"Prove the chain works.",
+do:["Coverage, status, escalation, trick (auto flood), unanswerable","Trace in LangSmith"],
+code:"for q in ['Is the flood loss on CLM-0006369 covered?', 'What is the status of CLM-0001001?',\n          'Is flood damage to a car covered under the auto form?', 'Who is the CEO of Palmetto Harbor Mutual?']:\n    print(q, '->', app.invoke({'question': q})['answer'][:200])",
+out:"Expected behaviours.",chk:"All pass; traces in LangSmith.",
+err:["Testing only happy paths."],
+n:"Five questions that exercise every behaviour. If they pass, we move to evaluation."},
+// ---------------- PHASE 6
+{p:6,t:"Evaluation dataset in LangSmith",o:"G6",f:["ls"],e:["agent_ls"],
+why:"Measure every change against fixed questions.",
+do:["Load golden questions into LangSmith dataset phm-golden-v1","Version it"],
+code:"from langsmith import Client\nls = Client()\nds = ls.create_dataset('phm-golden-v1')\nfor r in golden.itertuples():\n    ls.create_example(inputs={'question': r.question},\n        outputs={'answer': r.expected_answer, 'section': r.source_sections, 'escalate': r.expected_escalation}, dataset_id=ds.id)",
+out:"Dataset in LangSmith.",chk:"All examples visible.",
+err:["Editing expected answers to raise scores."],
+n:"LangSmith works the same on any cloud. Load the golden set once and version it."},
+{p:6,t:"Graders and release gates",o:"G6",f:["ls"],e:["agent_ls"],
+why:"Scores decide if a version ships.",
+do:["Correctness, citation, escalation, unanswerable","Gates: citation ≥ 98%, escalation miss = 0, groundedness ≥ 95%"],
+code:"from langsmith.evaluation import evaluate\ndef escalation(run, ex):\n    got = 'Y' if run.outputs.get('reasons') else 'N'\n    return {'key':'escalation_match', 'score': int(got == ex.outputs['escalate'])}\nevaluate(lambda x: app.invoke(x), data='phm-golden-v1', evaluators=[escalation], experiment_prefix='agent-gcp-v1')",
+out:"Experiment scores.",chk:"Gate failure blocks CI (step 52).",
+err:["Single overall score."],
+n:"Separate graders for correctness, citations and escalation. Name the experiment with the cloud so you can compare Azure and GCP runs side by side."},
+{p:6,t:"Chat UI (Streamlit)",o:"G6",f:["ui","agent"],e:["agent_ui","user_ui"],
+why:"A simple screen: answer, citations, escalation banner.",
+do:["Chat input, answer, expandable sources, red escalation banner, feedback"],
+code:"import streamlit as st\nst.title('Claims Copilot')\nq = st.chat_input('Ask about a claim or policy')\nif q:\n    st.chat_message('user').write(q)\n    out = app.invoke({'question': q})\n    if out.get('reasons'): st.error('Escalated: ' + '; '.join(out['reasons']))\n    st.chat_message('assistant').write(out['answer'])\n    for c in out.get('chunks', [])[:3]:\n        with st.expander(f\"{c['doc_id']} · {c['section_title']}\"): st.write(c['content'][:800])",
+out:"Local chat page.",chk:"Smoke questions work in the UI.",
+err:["Calling Vertex AI from the browser."],
+n:"Identical UI. Streamlit runs the same on Cloud Run."},
+// ---------------- PHASE 7
+{p:7,t:"Containerise the app",o:"G5",f:["aca","mcp","agent","ui"],e:[],
+why:"Same container locally and on Cloud Run.",
+do:["Dockerfile; listen on $PORT (Cloud Run sets it, default 8080)","No secrets in the image"],
+code:"FROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nENV PORT=8080\nCMD streamlit run ui/app.py --server.port=$PORT --server.address=0.0.0.0",
+out:"docker run works on localhost:8080.",chk:"Container answers the smoke test.",
+err:["Hard-coding port 8501: Cloud Run sends traffic to $PORT."],
+n:"Simpler than Azure: no ODBC driver needed, because PostgreSQL uses a pure-Python driver. Just listen on the port Cloud Run gives you."},
+{p:7,t:"Deploy to Cloud Run",o:"G5",f:["aca","mi","kv"],e:["gha_aca"],
+why:"Serverless containers, scale to zero, attached service account.",
+do:["gcloud run deploy --source . (Cloud Build builds the image)","Attach sa-app; add the Cloud SQL instance connection","Set env vars; secrets via --set-secrets"],
+code:"gcloud run deploy phm-copilot --source . --region us-central1 --service-account sa-app@$PROJECT.iam.gserviceaccount.com \\\n  --add-cloudsql-instances $SQL_INSTANCE --set-env-vars PROJECT=$PROJECT,REGION=us-central1,DB_NAME=phm,DB_USER=sa-app@$PROJECT.iam,CHAT_MODEL=$CHAT_MODEL \\\n  --set-secrets LANGSMITH_API_KEY=langsmith-key:latest --allow-unauthenticated",
+out:"A public HTTPS URL.",chk:"Flood question works in the cloud.",
+err:["403 on Vertex AI or Cloud SQL: role missing on sa-app.","For a class demo --allow-unauthenticated is fine; for real users put IAP or sign-in in front."],
+n:"One command deploys from source: Cloud Build builds the container and Cloud Run serves it with the app's service account attached. For a real company we'd put Identity-Aware Proxy in front instead of public access."},
+{p:7,t:"CI/CD with GitHub Actions",o:"G5 + G6",f:["gha","gh","aca","ls"],e:["gha_aca"],
+why:"Test and evaluate every change; deploy on merge. Keyless login with Workload Identity Federation.",
+do:["Create a workload identity pool + GitHub provider; allow the repo to impersonate a deploy service account","PR: tests + DQ sample + eval gates","main: deploy to Cloud Run"],
+code:"name: ci-cd\non: { pull_request: {}, push: { branches: [main] } }\npermissions: { id-token: write, contents: read }\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with: { python-version: '3.11' }\n      - run: pip install -r requirements.txt && pytest -q && python evals/run_gates.py\n  deploy:\n    if: github.ref == 'refs/heads/main'\n    needs: test\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: google-github-actions/auth@v2\n        with: { workload_identity_provider: '${{ secrets.WIF_PROVIDER }}', service_account: '${{ secrets.DEPLOY_SA }}' }\n      - uses: google-github-actions/setup-gcloud@v2\n      - run: gcloud run deploy phm-copilot --source . --region us-central1",
+out:"Workflow on every PR.",chk:"A broken gate blocks the merge.",
+err:["Storing a service-account JSON key in GitHub: use Workload Identity Federation."],
+n:"GitHub Actions again, but the login uses Workload Identity Federation: GitHub proves who it is to Google, and no key file is ever stored."},
+{p:7,t:"Schedule daily refresh: Cloud Run jobs + Cloud Scheduler",o:"G1 + G2 + G5",f:["gha","py","blob","sql","srch"],e:["blob_py","py_sql","aoai_srch"],
+why:"New CDC files and changed PDFs daily, without a data-engineering tool.",
+do:["Package the pipeline as a Cloud Run job (same image, different command)","Cloud Scheduler triggers the job daily","Re-embed only new/changed PDFs (compare object updated time)"],
+code:"gcloud run jobs deploy phm-refresh --source . --region us-central1 --service-account sa-pipeline@$PROJECT.iam.gserviceaccount.com \\\n  --set-cloudsql-instances $SQL_INSTANCE --command python --args data_pipeline/run_all.py\ngcloud scheduler jobs create http phm-refresh-daily --location us-central1 --schedule \"0 6 * * *\" \\\n  --uri \"https://run.googleapis.com/v2/projects/$PROJECT/locations/us-central1/jobs/phm-refresh:run\" \\\n  --http-method POST --oauth-service-account-email sa-pipeline@$PROJECT.iam.gserviceaccount.com",
+out:"Daily automated refresh.",chk:"Execute the job manually; new CDC claims appear.",
+err:["Scheduler 403: the scheduler's service account needs roles/run.invoker on the job."],
+n:"On Google Cloud the natural scheduler is a Cloud Run job triggered by Cloud Scheduler: same container, a different command, every morning. Quality gates still decide whether the new data goes live."},
+{p:7,t:"Monitoring, security review, cost control",o:"G5",f:["mon","kv","mi","cost"],e:[],
+why:"Know when it breaks, who accessed what, what it costs.",
+do:["Cloud Monitoring alerts: error rate, p95 latency; Cloud Logging for tool calls","Security checklist: no key files, least-privilege SAs, Cloud SQL not public, no PII in logs","Budget alerts; Cloud Run scales to zero; stop Cloud SQL when idle; delete the no-code store after comparison"],
+out:"Dashboard + alerts + checklist.",chk:"A test error triggers an alert.",
+err:["Logging full prompts with personal data."],
+n:"Same three production habits: monitor, secure, control cost. The biggest cost on GCP for this project is usually Cloud SQL running all the time, so stop it outside class."},
+{p:7,t:"Final demo and handover",o:"All",f:["src","blob","py","sql","di","aoai","srch","mcp","agent","ui","ls","gha"],e:["src_blob","blob_py","py_sql","blob_di","di_aoai","aoai_srch","sql_mcp","srch_mcp","mcp_agent","agent_ui","user_ui","agent_ls"],
+why:"Show the value with evidence.",
+do:["Live: cited coverage answer, escalation, I don't know","Numbers: DQ recall, recall@5, eval scores, latency, monthly cost","Bonus: compare Azure vs GCP results and costs"],
+out:"15-minute demo + repo handover.",chk:"Every success metric reported with its value.",
+err:["Demo with no numbers."],
+n:"The final demo is the same as on Azure, with one bonus: if groups built both versions, compare retrieval recall, answer quality and monthly cost side by side. Building the same system on two clouds is a strong story in any interview."}
+];
+
+{
+const C={src:'#9fb3c8',ops:'#e6edf5',sto:'#5eead4',ai:'#ff5c8a',kn:'#b9a6ff',dat:'#8fd3ff',qa:'#ffffff'};
+const N=[
+ ['portal',30,40,230,80,'ops','Cloud console / gcloud','gcloud auth login'],['src',30,150,230,80,'src','Source files','CSV · PDFs · catalog'],['dev',30,260,230,80,'ops','Dev laptop','Python · VS Code'],
+ ['gh',30,370,230,80,'ops','GitHub repo','code · PRs'],['gha',30,480,230,80,'ops','GitHub Actions','CI/CD · schedule'],['user',30,610,230,80,'qa','Adjuster','asks questions'],
+ ['blob',320,60,300,130,'sto','Cloud Storage','bronze · silver · gold · docs'],['py',320,230,300,90,'dat','Python pipelines','pandas: clean, mask, CDC'],['sql',320,360,300,90,'dat','Cloud SQL (PostgreSQL)','gold tables + views'],
+ ['kv',320,490,300,80,'ops','Secret Manager','secrets'],['mi',320,590,300,70,'ops','Service accounts / IAM','no key files'],
+ ['di',680,60,300,90,'kn','Document AI','Layout Parser · OCR'],['aoai',680,190,300,90,'ai','Vertex AI','Gemini · embeddings'],['srch',680,320,300,90,'kn','pgvector index','chunks in Cloud SQL'],
+ ['cost',1030,60,290,90,'ops','Billing budgets','alerts'],['mon',1030,190,290,90,'ops','Cloud Monitoring','Logging · alerts'],
+ ['mcp',690,480,290,90,'ai','MCP servers','claims · policy · escalate'],['agent',1020,480,290,90,'ai','LangGraph agent','route · retrieve · answer'],['ui',1020,615,290,90,'qa','Chat UI','Streamlit'],
+ ['ls',1380,480,200,90,'qa','LangSmith','traces · evals']
+];
+const E={src_blob:'M260 190 C290 190 290 125 320 125',blob_py:'M470 190 V230',py_sql:'M470 320 V360',blob_di:'M620 105 H680',di_aoai:'M830 150 V190',aoai_srch:'M830 280 V320',
+ blob_srch:'M620 160 C650 160 650 365 680 365',sql_mcp:'M620 405 C650 405 650 525 690 525',srch_mcp:'M830 410 V480',mcp_agent:'M980 525 H1020',agent_ui:'M1165 570 V615',
+ user_ui:'M260 650 C500 750 900 750 1020 660',agent_aoai:'M1100 480 C1100 400 1010 330 950 280',agent_ls:'M1310 525 H1380',gha_aca:'M260 520 C420 520 560 470 665 470'};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+$('frames').innerHTML=`<g class="nd" id="n_rg"><rect x="290" y="20" width="1060" height="725" rx="22" class="frame bx" stroke="rgba(143,211,255,.45)"/><text x="310" y="46" fill="#8fd3ff" font-size="15" font-weight="600">Google Cloud project · phm-&lt;group&gt;</text></g>
+<g class="nd" id="n_aca"><rect class="bx frame" x="665" y="440" width="670" height="290" rx="18" stroke="rgba(255,92,138,.6)" fill="rgba(255,92,138,.04)"/><text x="680" y="463" fill="#ff5c8a" font-size="15" font-weight="600">Cloud Run</text></g>`;
+$('edges').innerHTML=Object.entries(E).map(([k,d])=>`<path id="e_${k}" class="ed" d="${d}" marker-end="url(#arr)"/>`).join('');
+$('nodes').innerHTML=N.map(([id,x,y,w,h,c,t,s])=>{const col=C[c];const extra=id==='blob'?['bronze','silver','gold','docs'].map((b,i)=>`<rect x="${x+20+i*68}" y="${y+86}" width="60" height="26" rx="6" fill="${['#c98a5a','#c8d1dc','#f2c14e','#b9a6ff'][i]}" fill-opacity=".28" stroke="${['#c98a5a','#c8d1dc','#f2c14e','#b9a6ff'][i]}"/><text x="${x+50+i*68}" y="${y+104}" fill="#fff" font-size="12" text-anchor="middle">${b}</text>`).join(''):'';
+ const ty=id==='blob'?y+36:y+h/2-4;
+ return `<g class="nd" id="n_${id}"><rect class="bx" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${col}" fill-opacity=".12" stroke="${col}" stroke-width="1.7"/><circle cx="${x+16}" cy="${ty-6}" r="5" fill="${col}"/><text x="${x+28}" y="${ty}" fill="#fff" font-size="18" font-weight="700">${t}</text><text x="${x+28}" y="${ty+22}" fill="#c7d7e8" font-size="14">${s}</text>${extra}</g>`;}).join('');
+$('phases').innerHTML=PH.map((p,i)=>`<button data-p="${i}">${p}</button>`).join('');
+$('pick').innerHTML=S.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.t)}</option>`).join('');
+let cur=0;
+function draw(){
+  const s=S[cur],F=new Set(s.f),EE=new Set(s.e),all=F.size===0;
+  const fx=new Set([...F]);if(s.f.includes('aca')||s.f.some(x=>['mcp','agent','ui'].includes(x)))fx.add('aca');
+  document.querySelectorAll('#nodes .nd').forEach(g=>{const id=g.id.slice(2);g.classList.toggle('on',F.has(id));g.classList.toggle('dim',!all&&!F.has(id));});
+  $('n_aca').classList.toggle('on',s.f.includes('aca'));$('n_aca').classList.toggle('dim',!all&&!fx.has('aca'));$('n_rg').classList.toggle('dim',false);
+  document.querySelectorAll('.ed').forEach(p=>{const k=p.id.slice(2);p.classList.toggle('on',EE.has(k));p.classList.toggle('dim',!EE.has(k));});
+  $('dots').innerHTML=RM?'':[...EE].map((k,i)=>`<circle r="6.5" fill="#fff" filter="url(#glow)"><animateMotion dur="1.7s" begin="${(i*.2).toFixed(1)}s" repeatCount="indefinite"><mpath href="#e_${k}"/></animateMotion></circle>`).join('');
+  const code=s.code?`<h3>Code / commands</h3><div class="code"><button type="button" id="cp">Copy</button><pre><code>${esc(s.code)}</code></pre></div>`:'';
+  $('card').innerHTML=`<div class="fade"><div class="meta"><span class="pill">Phase ${PH[s.p]}</span><span class="pill">Step ${cur+1} of ${S.length}</span><span class="pill own">Owner: ${esc(s.o)}</span></div>
+   <h2>${esc(s.t)}</h2><div class="why">${esc(s.why)}</div><h3>Do it</h3><ol>${s.do.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+   <h3>Output</h3><p style="margin:0">${esc(s.out)}</p><h3>Done check</h3><div class="ok">${esc(s.chk)}</div></div>
+   <div class="fade">${code}<h3>Common errors and fixes</h3><ul class="err">${s.err.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  $('notes').textContent=s.n;
+  $('pick').value=cur;$('prog').style.width=((cur+1)/S.length*100)+'%';
+  document.querySelectorAll('#phases button').forEach(b=>b.classList.toggle('on',+b.dataset.p===s.p));
+  const cp=$('cp');if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(s.code).then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy',1200)},()=>{cp.textContent='Select and copy'})}catch(e){cp.textContent='Select and copy'}};
+  try{history.replaceState(null,'','#step-'+(cur+1))}catch(e){}
+}
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));draw();}
+$('next').onclick=()=>go(cur+1);$('prev').onclick=()=>go(cur-1);$('pick').onchange=e=>go(+e.target.value);
+$('phases').onclick=e=>{const b=e.target.closest('button');if(b)go(S.findIndex(s=>s.p===+b.dataset.p));};
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+const m=/^#step-(\d+)$/.exec(location.hash);go(m?+m[1]-1:0);
+addEventListener('hashchange',()=>{const m=/^#step-(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==cur)go(+m[1]-1);});
+}
+</script>
+</body>
+</html>
